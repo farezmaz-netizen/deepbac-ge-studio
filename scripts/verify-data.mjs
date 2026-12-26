@@ -39,8 +39,8 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v3.0 assertions: full 228/228 lesson content + Master Tutor
-assert.equal(bundle.version, '3.0', 'Expected bundle version 3.0');
+// v4.0 assertions: full 228/228 lessons + Master Tutor + 10/10 in-app exam papers
+assert.equal(bundle.version, '4.0', 'Expected bundle version 4.0');
 const fullLessons = bundle.fullLessons;
 assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
 const fullIds = Object.keys(fullLessons);
@@ -62,12 +62,18 @@ assert.equal(bundle.tutor.exercises.length, 45, 'Expected 45 tutor exercises');
 const simParts = bundle.tutor.bacSimulations.reduce((acc, s) => acc + s.subParts.length, 0);
 assert.equal(bundle.tutor.bacSimulations.length, 3, 'Expected 3 BAC simulations');
 assert.equal(simParts, 11, 'Expected 11 BAC simulation subParts');
+assert.equal(Object.keys(bundle.examPapers || {}).length, 10, 'Expected 10 in-app exam papers');
+for (const s of subjects) {
+  const p = bundle.examPapers[s.key];
+  assert.ok(p && p.parts?.length > 0 && p.solutionParts?.length > 0, `Missing examPaper parts/solution for ${s.key}`);
+}
 
 console.log('ALL_DATA_CHECKS_PASSED', {
   version: bundle.version,
   subjects: subjects.length,
   lessons: totalLessons,
   fullLessons: fullIds.length,
+  examPapers: Object.keys(bundle.examPapers).length,
   coefWithPE: coefSum + 1,
   corePastExams: bundle.exams.corePastExams.length,
   quizzes: bundle.practice.quizzes.length,

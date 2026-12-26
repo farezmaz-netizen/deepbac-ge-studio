@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/tokens.css?v=3.0" />
-  <link rel="stylesheet" href="./css/layout.css?v=3.0" />
-  <link rel="stylesheet" href="./css/components.css?v=3.0" />
+  <link rel="stylesheet" href="./css/tokens.css?v=4.0" />
+  <link rel="stylesheet" href="./css/layout.css?v=4.0" />
+  <link rel="stylesheet" href="./css/components.css?v=4.0" />
 </head>
 <body>
   <header class="db-navbar">
@@ -40,15 +40,15 @@
   <div class="vj-bar">
     <div class="vj-bar-inner">
       <span class="vj-dot" aria-hidden="true"></span>
-      <span>الإصدار <strong>3.0</strong> · <strong>شعبة تسيير واقتصاد فقط</strong> (10 مواد · 228 درساً مشروحاً بالكامل · معاملات 2027: 34)</span>
-      <button class="vj-cta" data-go="tutor">ابدأ مع الأستاذ الشامل</button>
+      <span>الإصدار <strong>4.0</strong> · تطبيق متكامل <strong>بدون خروج لمواقع خارجية</strong> (228 درساً · 10 مواضيع بكالوريا بحلولها · تصدير PDF فوري)</span>
+      <button class="vj-cta" data-go="exams">افتح المواضيع وPDF</button>
     </div>
   </div>
 
   <main class="db-page" id="page-root"></main>
 
   <footer class="db-footer">
-    مُعاد الهيكلة اعتماداً على الفهرس والمحتوى العام لمنصة <a href="https://deepbac.com/courses" target="_blank" rel="noopener">DeepBac.com</a> لشعبة تسيير واقتصاد (<code>branch=ge</code>) · صفحة <code>/dashboard</code> الشخصية في الموقع الأصلي تتطلب تسجيل الدخول.
+    منصة مراجعة متكاملة لشعبة <strong>تسيير واقتصاد</strong> (بكالوريا الجزائر 2027) — جميع الدروس، النماذج، الحلول، والتمارين وتصدير PDF تعمل بالكامل داخل التطبيق وتحفظ تقدّمك محلياً على جهازك.
   </footer>
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
@@ -57,6 +57,8 @@
 
   <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.0"></script>
+  <div id="print-root" aria-hidden="true"></div>
+
+  <script type="module" src="./js/app.js?v=4.0"></script>
 </body>
 </html>

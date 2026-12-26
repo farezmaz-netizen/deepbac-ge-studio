@@ -43,7 +43,8 @@ const DEFAULT_STATE = {
   pomodoroSessions: 0,
   tutorAttempts: {},         // { [exId]: { value, status: 'correct'|'wrong', feedback, timestamp } }
   errorNotebook: [],         // array of exercise IDs the student got wrong and hasn't mastered yet
-  simAnswers: {}             // { [simId_partIdx]: { value, ok } }
+  simAnswers: {},            // { [simId_partIdx]: { value, ok } }
+  examNotes: {}              // { [examId]: string }
 };
 
 function loadState() {
@@ -56,6 +57,7 @@ function loadState() {
       ...parsed,
       marks: { ...DEFAULT_STATE.marks, ...(parsed.marks || {}) },
       lessonNotes: { ...(parsed.lessonNotes || {}) },
+      examNotes: { ...(parsed.examNotes || {}) },
       quizAnswers: { ...(parsed.quizAnswers || {}) },
       flashcardMastery: { ...(parsed.flashcardMastery || {}) },
       tutorAttempts: { ...(parsed.tutorAttempts || {}) },

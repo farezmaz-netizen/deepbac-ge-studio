@@ -4,6 +4,8 @@
 
 import { SUBJECTS } from '../data/curriculum.js';
 import { PRACTICE_QUIZZES, FLASHCARDS } from '../data/practice.js';
+import { TUTOR_EXERCISES, BAC_SIMULATIONS } from '../data/tutor-exercises.js';
+import { buildExercisesDoc, openDocModal } from '../pdf.js';
 import { state, recordQuizAnswer, setFlashcardStatus, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 
@@ -48,7 +50,7 @@ export function renderExercises() {
         <button class="side-subj-btn ${activeTab === 'bank' ? 'is-active' : ''}" data-ex-tab="bank" style="background:#f8fafc;border:1px solid var(--ap-line);padding:10px 12px;">
           <span style="display:flex;align-items:center;gap:10px;">
             <span style="width:32px;height:32px;border-radius:10px;background:#ccfbf1;display:grid;place-items:center;">🏠</span>
-            <span><strong style="display:block;font-size:.86rem;color:var(--ap-navy);">الصفحة الرئيسية</strong><span style="font-size:.72rem;color:var(--lp-muted);">بنك 10,367 تمرين</span></span>
+            <span><strong style="display:block;font-size:.86rem;color:var(--ap-navy);">بنك التمارين الداخلي</strong><span class="font-small" style="font-size:.72rem;color:var(--lp-muted);">${TUTOR_EXERCISES.length + PRACTICE_QUIZZES.length} تمريناً + ${FLASHCARDS.length} بطاقة</span></span>
           </span>
         </button>
 
@@ -190,24 +192,37 @@ export function renderExercises() {
         ${activeTab === 'bank' ? `
           <section class="ex-svh">
             <div>
-              <h1 style="font-size:1.4rem;font-weight:900;">بنك تمارين DeepBac — تسيير واقتصاد</h1>
-              <p style="font-size:.86rem;opacity:.88;">10,367 تمريناً مصحّحاً موزّعة على المواد العشر</p>
+              <h1 style="font-size:1.4rem;font-weight:900;">بنك التمارين الداخلي — تسيير واقتصاد</h1>
+              <p style="font-size:.86rem;opacity:.88;">${TUTOR_EXERCISES.length} تمريناً متدرّجاً بتشخيص الأخطاء + ${PRACTICE_QUIZZES.length} سؤالاً سريعاً + ${FLASHCARDS.length} بطاقة + ${BAC_SIMULATIONS.length} محاكيات (كامل داخل التطبيق مع تصدير PDF)</p>
             </div>
-            <button class="reader-pill-amber" data-ex-tab="quiz">جرّب الاختبار المدمج</button>
+            <button class="reader-pill-amber" data-ex-tab="quiz">ابدأ الاختبار المدمج</button>
           </section>
 
           <div class="grid-2">
-            ${SUBJECTS.map(s => `
-              <div class="ex-subject-card">
-                <div class="ex-icon-box">${SUBJ_ICON[s.key]}</div>
-                <div style="min-width:0;">
-                  <strong style="display:block;color:var(--ap-navy);font-size:.98rem;">${escapeHtml(s.name)}</strong>
-                  <span style="font-size:.78rem;color:var(--lp-muted);">${s.exercisesCount.toLocaleString('en-US')} تمرين · معامل ${s.coefficient}</span>
-                  <div class="progress-track" style="margin-top:6px;height:5px;"><div class="progress-fill" style="width:${Math.min(100, Math.round((s.exercisesCount / 1870) * 100))}%;"></div></div>
+            ${SUBJECTS.map(s => {
+              const tCount = TUTOR_EXERCISES.filter(x => x.subject === s.key).length;
+              const qCount = PRACTICE_QUIZZES.filter(x => x.subject === s.key).length;
+              const cCount = FLASHCARDS.filter(x => x.subject === s.key).length;
+              const simCount = BAC_SIMULATIONS.filter(x => x.subject === s.key).length;
+              const total = tCount + qCount + cCount;
+              return `
+                <div class="ex-subject-card" style="grid-template-columns:46px minmax(0,1fr);align-items:start;">
+                  <div class="ex-icon-box">${SUBJ_ICON[s.key]}</div>
+                  <div style="min-width:0;display:flex;flex-direction:column;gap:8px;">
+                    <div>
+                      <strong style="display:block;color:var(--ap-navy);font-size:.98rem;">${escapeHtml(s.name)}</strong>
+                      <span style="font-size:.76rem;color:var(--lp-muted);">${tCount} تمرين أستاذ · ${qCount} اختبار · ${cCount} بطاقة${simCount ? ` · ${simCount} محاكي` : ''}</span>
+                      <div class="progress-track" style="margin-top:6px;height:5px;"><div class="progress-fill" style="width:${Math.min(100, Math.round((total / 24) * 100))}%;"></div></div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      <button class="btn btn-primary btn-sm" data-nav="tutor/practice/${s.key}">تمارين الأستاذ</button>
+                      <button class="btn btn-secondary btn-sm" data-bank-quiz="${s.key}">اختبار سريع</button>
+                      <button class="btn btn-amber btn-sm" data-bank-pdf="${s.key}">${ICONS.download} PDF محلول</button>
+                    </div>
+                  </div>
                 </div>
-                <a class="btn btn-primary btn-sm" href="${s.exercisesUrl}" target="_blank" rel="noopener">فتح ${ICONS.external}</a>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         ` : ''}
       </div>
@@ -215,7 +230,32 @@ export function renderExercises() {
   `;
 }
 
-export function bindExercises(root, { rerender, toast }) {
+export function bindExercises(root, { rerender, toast, openModal }) {
+  root.querySelectorAll('[data-bank-quiz]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      quizSubject = btn.getAttribute('data-bank-quiz');
+      quizIndex = 0;
+      activeTab = 'quiz';
+      rerender();
+    });
+  });
+
+  root.querySelectorAll('[data-bank-pdf]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.getAttribute('data-bank-pdf');
+      const s = SUBJECTS.find(x => x.key === k) || SUBJECTS[0];
+      const tList = TUTOR_EXERCISES.filter(x => x.subject === k);
+      const qList = PRACTICE_QUIZZES.filter(x => x.subject === k);
+      openDocModal({
+        title: `سلسلة تمارين وحلول — ${s.name}`,
+        subtitle: `${tList.length + qList.length} تمريناً وسؤالاً مع صفحة الحلول النموذجية`,
+        bodyHtml: buildExercisesDoc(s.name, tList, qList),
+        fileSlug: `exercises-${k}`,
+        openModal
+      });
+    });
+  });
+
   root.querySelectorAll('[data-ex-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeTab = btn.getAttribute('data-ex-tab');

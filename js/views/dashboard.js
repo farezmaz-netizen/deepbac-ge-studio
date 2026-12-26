@@ -61,16 +61,16 @@ export function renderDashboard() {
         <div>
           <span class="lp-kicker">منصة بكالوريا 2027 · شعبة تسيير واقتصاد فقط</span>
           <h1 class="lp-h1">كل مراجعة <span class="lp-grad">تسيير واقتصاد</span> في مكان واحد</h1>
-          <p class="lp-sub">واجهة مطابقة لهوية DeepBac التعليمية ومُعادة الهيكلة بالكامل لشعبتك وحدها: المواد العشر مرتبة حسب وزن المعامل، 228 درساً مشروحاً بالكامل، الأستاذ الشامل ودفتر أخطائك، أرشيف 2008–2026، وحاسبة المعدل الرسمية.</p>
+          <p class="lp-sub">كل شيء يعمل بالكامل داخل التطبيق دون خروج لمواقع خارجية: 228 درساً مشروحاً، 10 مواضيع بكالوريا بحلولها وسلّم التنقيط، تصدير PDF فوري، الأستاذ الشامل، وحاسبة المعدل الرسمية.</p>
           <div class="lp-cta-row">
-            <button class="lp-btn-primary" data-nav="tutor">ابدأ مع الأستاذ الشامل (20/20)</button>
-            <button class="lp-btn-ghost" data-nav="subjects">تصفّح الدروس الكاملة (228)</button>
+            <button class="lp-btn-primary" data-nav="exams">المواضيع النموذجية وPDF (10)</button>
+            <button class="lp-btn-ghost" data-nav="subjects">الدروس الكاملة (228)</button>
             ${state.errorNotebook?.length ? `<button class="btn btn-amber btn-sm" data-nav="tutor/errors">دفتر أخطائي (${state.errorNotebook.length})</button>` : ''}
           </div>
           <div class="lp-stats-strip">
-            <div class="lp-stat"><strong class="tabular">228</strong><span>درساً مشروحاً بالكامل</span></div>
+            <div class="lp-stat"><strong class="tabular">228</strong><span>درساً مشروحاً + كتيّبات PDF</span></div>
             <div class="lp-stat"><strong class="tabular">68</strong><span>تمريناً تفاعلياً + 3 محاكيات</span></div>
-            <div class="lp-stat"><strong class="tabular">2008–2026</strong><span>مواضيع البكالوريا والحلول</span></div>
+            <div class="lp-stat"><strong class="tabular">10</strong><span>مواضيع بكالوريا كاملة بحلولها</span></div>
             <div class="lp-stat"><strong class="tabular">34</strong><span>مجموع المعاملات</span></div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export function renderDashboard() {
         </div>
 
         <div class="card">
-          <h2 style="color:var(--ap-navy);font-size:1.12rem;font-weight:800;margin-bottom:12px;">وصول مباشر لكل أقسام DeepBac</h2>
+          <h2 style="color:var(--ap-navy);font-size:1.12rem;font-weight:800;margin-bottom:12px;">وصول مباشر لكل أقسام التطبيق</h2>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
             <button class="ex-subject-card" style="grid-template-columns:40px minmax(0,1fr);padding:12px;" data-nav="exams">
               <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;">📄</div>

@@ -4,8 +4,9 @@
    ===================================================================== */
 
 import { SUBJECTS } from '../data/curriculum.js';
-import { getLessonParts } from '../data/lessons/index.js';
+import { getLessonParts, FULL_LESSONS } from '../data/lessons/index.js';
 import { MASTER_LESSONS } from '../data/master-lessons.js';
+import { buildLessonDoc, buildSubjectBookletDoc, openDocModal } from '../pdf.js';
 import { state, toggleLesson, setLessonNote, saveState, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 
@@ -188,6 +189,7 @@ export function renderSubjectDetail(subjectKey) {
           <strong>${escapeHtml(s.shortName)}</strong>
           <span>${flatLessons.length} درساً كاملاً ومشروحاً</span>
         </div>
+        <button class="btn btn-amber btn-sm" id="subject-export-pdf" style="width:100%;">${ICONS.download} كتيّب المادة PDF (${flatLessons.length} درساً)</button>
         <div class="search-wrap">
           ${ICONS.search}
           <input id="reader-side-search" class="input" type="search" value="${escapeHtml(sideSearch)}" placeholder="ابحث داخل الدروس..." />
@@ -245,7 +247,7 @@ export function renderSubjectDetail(subjectKey) {
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'تعليم الدرس كمكتمل (+10 XP)'}</button>
-              <button class="btn btn-amber btn-sm" data-nav="tutor">درّب نفسك مع الأستاذ الشامل</button>
+              <button class="btn btn-amber btn-sm" data-nav="tutor/practice/${s.key}">تمارين ${escapeHtml(s.shortName)}</button>
             </div>
           </div>
 
@@ -274,7 +276,7 @@ export function renderSubjectDetail(subjectKey) {
                 <button class="btn btn-navy btn-sm" id="reader-next" ${activeIdx === flatLessons.length - 1 ? 'disabled' : ''}>الدرس التالي</button>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a class="btn btn-secondary btn-sm" href="${currentLesson.url || s.url}" target="_blank" rel="noopener">مرجع DeepBac ${ICONS.external}</a>
+                <button class="btn btn-amber btn-sm" id="reader-export-pdf">${ICONS.download} حفظ الدرس PDF</button>
                 <button class="btn btn-primary btn-sm" id="reader-save-note">حفظ الملاحظة</button>
               </div>
             </div>
@@ -311,7 +313,7 @@ export function renderSubjectDetail(subjectKey) {
   `;
 }
 
-export function bindSubjectDetail(root, { rerender, toast }) {
+export function bindSubjectDetail(root, { rerender, toast, openModal }) {
   root.querySelectorAll('[data-pick-lesson]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeLessonId = btn.getAttribute('data-pick-lesson');
@@ -364,8 +366,33 @@ export function bindSubjectDetail(root, { rerender, toast }) {
   });
 
   const s = SUBJECTS.find(x => x.key === state.lastSubjectKey) || SUBJECTS[0];
-  const flat = s.units.flatMap(u => u.lessons);
+  const flat = s.units.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title })));
   const idx = flat.findIndex(l => l.id === activeLessonId);
+  const currentLesson = flat[idx] || flat[0];
+
+  root.querySelector('#reader-export-pdf')?.addEventListener('click', () => {
+    if (!currentLesson) return;
+    const parts = getLessonParts(currentLesson.id, currentLesson.title);
+    const note = root.querySelector('#reader-note-box')?.value || state.lessonNotes[currentLesson.id] || '';
+    openDocModal({
+      title: currentLesson.title,
+      subtitle: `${s.name} · جاهز للحفظ كملف PDF أو الطباعة`,
+      bodyHtml: buildLessonDoc(s, currentLesson, parts, note),
+      fileSlug: `lesson-${currentLesson.id}`,
+      openModal
+    });
+  });
+
+  root.querySelector('#subject-export-pdf')?.addEventListener('click', () => {
+    openDocModal({
+      title: `كتيّب المراجعة الكامل — ${s.name}`,
+      subtitle: `${flat.length} درساً مشروحاً + قواعد وفخاخ الأستاذ الشامل`,
+      bodyHtml: buildSubjectBookletDoc(s, FULL_LESSONS, MASTER_LESSONS[s.key]),
+      fileSlug: `booklet-${s.key}`,
+      openModal
+    });
+  });
+
   root.querySelector('#reader-prev')?.addEventListener('click', () => {
     if (idx > 0) { activeLessonId = flat[idx - 1].id; activePartIdx = 0; rerender(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });

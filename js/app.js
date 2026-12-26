@@ -3,13 +3,13 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=3.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=3.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=3.0';
-import { renderExams, bindExams } from './views/exams.js?v=3.0';
-import { renderTools, bindTools } from './views/tools.js?v=3.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=3.0';
-import { renderTutor, bindTutor, setTutorTab } from './views/tutor.js?v=3.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=4.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=4.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=4.0';
+import { renderExams, bindExams } from './views/exams.js?v=4.0';
+import { renderTools, bindTools } from './views/tools.js?v=4.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=4.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=4.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
@@ -34,18 +34,22 @@ function toast(msg) {
 function openModal(html, onBind) {
   const backdrop = document.querySelector('#modal-backdrop');
   const panel = document.querySelector('#modal-panel');
+  panel.classList.remove('is-doc');
   panel.innerHTML = html;
   backdrop.classList.add('is-open');
-  const close = () => backdrop.classList.remove('is-open');
+  const close = () => {
+    backdrop.classList.remove('is-open');
+    panel.classList.remove('is-doc');
+  };
   panel.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', close));
   if (onBind) onBind(panel, close);
 }
 
 function getRoute() {
   const hash = (location.hash || '#home').replace(/^#\/?/, '');
-  const [rawSection = 'home', param = ''] = hash.split('/');
+  const [rawSection = 'home', param = '', param2 = ''] = hash.split('/');
   const section = rawSection === 'dashboard' ? 'home' : rawSection;
-  return { section, param };
+  return { section, param, param2 };
 }
 
 function navigate(path) {
@@ -68,15 +72,16 @@ function updateChrome(section, param) {
 }
 
 function render() {
-  const { section, param } = getRoute();
+  const { section, param, param2 } = getRoute();
   const root = document.querySelector('#page-root');
   if (!root) return;
 
   if (section === 'exercises') {
     setExercisesTab(param === 'cards' ? 'cards' : param === 'bank' ? 'bank' : 'quiz');
   }
-  if (section === 'tutor' && param) {
-    setTutorTab(param);
+  if (section === 'tutor') {
+    if (param) setTutorTab(param);
+    if (param2) setTutorSubject(param2);
   }
 
   updateChrome(section, param);
@@ -141,7 +146,10 @@ function initShell() {
   });
 
   document.querySelector('#modal-backdrop')?.addEventListener('click', (e) => {
-    if (e.target.id === 'modal-backdrop') e.target.classList.remove('is-open');
+    if (e.target.id === 'modal-backdrop') {
+      e.target.classList.remove('is-open');
+      document.querySelector('#modal-panel')?.classList.remove('is-doc');
+    }
   });
 
   window.addEventListener('hashchange', () => {
@@ -152,12 +160,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v7')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v7', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v8')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v8', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=7').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=8').then(reg => reg.update()).catch(() => {});
   }
 
   render();

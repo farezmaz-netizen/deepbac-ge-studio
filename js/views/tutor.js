@@ -6,6 +6,7 @@
 import { SUBJECTS } from '../data/curriculum.js';
 import { MASTER_LESSONS, VERIFIED_DIRECTORY_LINKS } from '../data/master-lessons.js';
 import { DIFFICULTY_TIERS, TUTOR_EXERCISES, BAC_SIMULATIONS } from '../data/tutor-exercises.js';
+import { buildExercisesDoc, openDocModal } from '../pdf.js';
 import { state, saveState, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 
@@ -26,6 +27,14 @@ const TIER_META = {
 
 export function setTutorTab(tab) {
   if (['practice', 'simulations', 'errors', 'master', 'teachers'].includes(tab)) tutorTab = tab;
+}
+
+export function setTutorSubject(key) {
+  if (key === 'all' || SUBJECTS.some(s => s.key === key)) {
+    subjFilter = key;
+    currentExId = null;
+    showHint = false;
+  }
 }
 
 function parseArabicNumber(raw) {
@@ -255,8 +264,9 @@ export function renderTutor() {
               <button class="pes-chip ${subjFilter === 'all' ? 'is-active' : ''}" data-tut-subj="all">كل المواد</button>
               ${SUBJECTS.map(s => `<button class="pes-chip ${subjFilter === s.key ? 'is-active' : ''}" data-tut-subj="${s.key}">${escapeHtml(s.shortName)}</button>`).join('')}
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
               ${DIFFICULTY_TIERS.map(t => `<button class="pes-chip ${tierFilter === t.id ? 'is-active' : ''}" style="min-height:32px;padding:4px 11px;font-size:.78rem;" data-tut-tier="${t.id}">${t.label}</button>`).join('')}
+              <button class="btn btn-amber btn-sm" id="tutor-export-pdf">${ICONS.download} تصدير PDF محلول</button>
             </div>
           </div>
         ` : `
@@ -404,7 +414,7 @@ export function renderTutor() {
   `;
 }
 
-export function bindTutor(root, { rerender, toast }) {
+export function bindTutor(root, { rerender, toast, openModal }) {
   root.querySelectorAll('[data-tut-tab]').forEach(b => b.addEventListener('click', () => {
     tutorTab = b.getAttribute('data-tut-tab'); showHint = false; currentExId = null; rerender();
   }));
@@ -423,6 +433,17 @@ export function bindTutor(root, { rerender, toast }) {
 
   const list = getFilteredExercises();
   const ex = list.find(x => x.id === currentExId) || list[0];
+
+  root.querySelector('#tutor-export-pdf')?.addEventListener('click', () => {
+    const label = subjFilter === 'all' ? 'كل مواد تسيير واقتصاد' : (SUBJECTS.find(x => x.key === subjFilter)?.name || subjFilter);
+    openDocModal({
+      title: `سلسلة تمارين الأستاذ الشامل — ${label}`,
+      subtitle: `${list.length} تمريناً مع الحلول النموذجية المفصّلة`,
+      bodyHtml: buildExercisesDoc(label, list, []),
+      fileSlug: `tutor-${subjFilter}-${tierFilter}`,
+      openModal
+    });
+  });
 
   root.querySelector('#tutor-hint-btn')?.addEventListener('click', () => { showHint = !showHint; rerender(); });
 
