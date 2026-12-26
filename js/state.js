@@ -40,7 +40,10 @@ const DEFAULT_STATE = {
   targetAvg: '14',
   weeklyPlan: DEFAULT_WEEKLY_PLAN,
   lastSubjectKey: 'accounting',
-  pomodoroSessions: 0
+  pomodoroSessions: 0,
+  tutorAttempts: {},         // { [exId]: { value, status: 'correct'|'wrong', feedback, timestamp } }
+  errorNotebook: [],         // array of exercise IDs the student got wrong and hasn't mastered yet
+  simAnswers: {}             // { [simId_partIdx]: { value, ok } }
 };
 
 function loadState() {
@@ -54,7 +57,10 @@ function loadState() {
       marks: { ...DEFAULT_STATE.marks, ...(parsed.marks || {}) },
       lessonNotes: { ...(parsed.lessonNotes || {}) },
       quizAnswers: { ...(parsed.quizAnswers || {}) },
-      flashcardMastery: { ...(parsed.flashcardMastery || {}) }
+      flashcardMastery: { ...(parsed.flashcardMastery || {}) },
+      tutorAttempts: { ...(parsed.tutorAttempts || {}) },
+      simAnswers: { ...(parsed.simAnswers || {}) },
+      errorNotebook: Array.isArray(parsed.errorNotebook) ? parsed.errorNotebook : []
     };
   } catch {
     return structuredClone(DEFAULT_STATE);

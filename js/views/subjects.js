@@ -4,6 +4,7 @@
 
 import { SUBJECTS } from '../data/curriculum.js';
 import { LESSON_PREVIEWS } from '../data/previews.js';
+import { MASTER_LESSONS } from '../data/master-lessons.js';
 import { state, toggleLesson, setLessonNote, saveState, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 
@@ -226,6 +227,45 @@ export function renderSubjectDetail(subjectKey) {
             </div>
           </div>
         </article>
+
+        ${(() => {
+          const master = MASTER_LESSONS[s.key];
+          if (!master) return '';
+          return `
+            <section class="card" style="margin-top:18px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                <div>
+                  <span class="badge badge-amber" style="margin-bottom:4px;">ملخص الأستاذ الشامل — 20/20</span>
+                  <h3 style="color:var(--ap-navy);font-weight:900;">القواعد الذهبية، الحيل وفخاخ ${escapeHtml(s.shortName)}</h3>
+                </div>
+                <button class="btn btn-navy btn-sm" data-nav="tutor">درّب نفسك مع مصحّح الأخطاء</button>
+              </div>
+              <div class="grid-2">
+                ${master.goldenRules.slice(0, 4).map(r => `
+                  <div style="border:1px solid var(--ap-line);border-radius:14px;padding:12px;background:#f8fafc;">
+                    <strong style="display:block;color:var(--ap-navy);font-size:.86rem;margin-bottom:4px;">${escapeHtml(r.title)}</strong>
+                    <div style="font-size:.8rem;font-weight:800;color:#0f766e;background:#fff;border:1px solid #d5e8e5;border-radius:8px;padding:6px 8px;margin-bottom:4px;">${escapeHtml(r.formula)}</div>
+                    <span style="font-size:.76rem;color:var(--lp-muted);">${escapeHtml(r.note)}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="grid-2">
+                <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px;">
+                  <strong style="color:#065f46;font-size:.86rem;display:block;margin-bottom:6px;">💡 حيل سريعة للحل</strong>
+                  <ul style="margin:0;padding-inline-start:18px;font-size:.82rem;line-height:1.65;">${master.tricks.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+                </div>
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:12px;">
+                  <strong style="color:#991b1b;font-size:.86rem;display:block;margin-bottom:6px;">⚠️ فخاخ متكررة في البكالوريا</strong>
+                  <ul style="margin:0;padding-inline-start:18px;font-size:.82rem;line-height:1.65;">${master.traps.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--ap-line);padding-top:12px;">
+                <span style="font-size:.8rem;font-weight:800;color:var(--ap-navy);">أساتذة يوتيوب موثوقون:</span>
+                ${master.teachers.map(t => `<a class="btn btn-secondary btn-sm" href="${t.url}" target="_blank" rel="noopener">${escapeHtml(t.name)} ↗</a>`).join('')}
+              </div>
+            </section>
+          `;
+        })()}
       </div>
     </div>
   `;

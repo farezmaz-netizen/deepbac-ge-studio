@@ -1216,3 +1216,98 @@ tr:last-child td { border-bottom: none; }
   .calc-row { grid-template-columns: minmax(0, 1fr) 50px 84px; }
   .calc-row .calc-pts { display: none; }
 }
+
+/* ---------- 7. Comprehensive Tutor («الأستاذ الشامل») ---------- */
+.tutor-hint-box {
+  margin-top: 8px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.tutor-verdict {
+  margin-top: 16px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1.5px solid #e2e8f0;
+}
+
+.tutor-verdict.is-ok {
+  background: #ecfdf5;
+  border-color: #10b981;
+}
+
+.tutor-verdict.is-close {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.tutor-verdict.is-trap {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+
+.tutor-verdict-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tutor-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #0b3c5d;
+  color: #ffffff;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tutor-verdict-head strong {
+  display: block;
+  font-size: 0.96rem;
+  color: #0f172a;
+}
+
+.tutor-verdict-head p {
+  font-size: 0.9rem;
+  color: #1f2937;
+  line-height: 1.65;
+  margin-top: 2px;
+}
+
+.tutor-trick-strip {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px dashed #0f766e;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  color: #073b3a;
+}
+
+.tutor-steps-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+}
+
+.tutor-steps-box ol {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #1f2937;
+}
+

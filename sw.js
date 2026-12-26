@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v4';
+const CACHE_NAME = 'bac-ge-studio-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -15,12 +15,15 @@ const ASSETS = [
   './js/data/exams.js',
   './js/data/practice.js',
   './js/data/wellness.js',
+  './js/data/master-lessons.js',
+  './js/data/tutor-exercises.js',
   './js/views/dashboard.js',
   './js/views/subjects.js',
   './js/views/exercises.js',
   './js/views/exams.js',
   './js/views/tools.js',
-  './js/views/wellness.js'
+  './js/views/wellness.js',
+  './js/views/tutor.js'
 ];
 
 self.addEventListener('install', (event) => {

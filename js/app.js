@@ -9,10 +9,11 @@ import { renderExercises, bindExercises, setExercisesTab } from './views/exercis
 import { renderExams, bindExams } from './views/exams.js';
 import { renderTools, bindTools } from './views/tools.js';
 import { renderWellness, bindWellness } from './views/wellness.js';
+import { renderTutor, bindTutor, setTutorTab } from './views/tutor.js';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
-  { route: 'exercises/cards', match: 'cards', label: 'المراجعة الذكية' },
+  { route: 'tutor', match: 'tutor', label: 'الأستاذ الشامل' },
   { route: 'subjects', match: 'subjects', label: 'الدروس' },
   { route: 'exercises', match: 'exercises', label: 'التمارين' },
   { route: 'exams', match: 'exams', label: 'مواضيع البكالوريا' },
@@ -74,12 +75,19 @@ function render() {
   if (section === 'exercises') {
     setExercisesTab(param === 'cards' ? 'cards' : param === 'bank' ? 'bank' : 'quiz');
   }
+  if (section === 'tutor' && param) {
+    setTutorTab(param);
+  }
 
   updateChrome(section, param);
 
   const ctx = { rerender: render, toast, openModal, navigate };
 
   switch (section) {
+    case 'tutor':
+      root.innerHTML = renderTutor();
+      bindTutor(root, ctx);
+      break;
     case 'subjects':
       root.innerHTML = renderSubjectsList();
       bindSubjectsList(root, ctx);

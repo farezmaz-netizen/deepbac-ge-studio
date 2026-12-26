@@ -71,10 +71,13 @@ export function renderExams() {
       <div class="db-split-main">
         <section class="pes-hero" style="--glow-color:${cardColor};">
           <div class="pes-glow"></div>
-          <div style="position:relative;z-index:1;">
-            <span class="badge badge-cyan" style="margin-bottom:8px;">شعبة تسيير واقتصاد · 2008–2026</span>
-            <h1 style="font-size:1.75rem;font-weight:900;color:var(--ap-navy);margin-bottom:6px;">${escapeHtml(activeMeta.name)}</h1>
-            <p style="font-size:.92rem;color:var(--lp-muted);">مواضيع البكالوريا الرسمية مع الحلول النموذجية وروابط التحميل من DeepBac.</p>
+          <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="badge badge-cyan" style="margin-bottom:8px;">شعبة تسيير واقتصاد · 2008–2026</span>
+              <h1 style="font-size:1.75rem;font-weight:900;color:var(--ap-navy);margin-bottom:6px;">${escapeHtml(activeMeta.name)}</h1>
+              <p style="font-size:.92rem;color:var(--lp-muted);">مواضيع البكالوريا الرسمية مع الحلول النموذجية وروابط التحميل من DeepBac.</p>
+            </div>
+            <button class="lp-btn-primary" style="padding:10px 18px;font-size:.86rem;" data-nav="tutor/simulations">جرّب محاكي البكالوريا التفاعلي</button>
           </div>
         </section>
 
