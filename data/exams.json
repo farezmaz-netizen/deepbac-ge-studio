@@ -1,0 +1,897 @@
+{
+  "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+  ],
+  "subjectArchives": [
+    {
+      "key": "accounting",
+      "name": "التسيير المحاسبي والمالي",
+      "count": 20,
+      "url": "https://deepbac.com/past-exams/accounting?branch=ge",
+      "detailed": true
+    },
+    {
+      "key": "economics",
+      "name": "الاقتصاد والمناجمنت",
+      "count": 20,
+      "url": "https://deepbac.com/past-exams/economics?branch=ge",
+      "detailed": true
+    },
+    {
+      "key": "math",
+      "name": "الرياضيات (تسيير واقتصاد)",
+      "count": 20,
+      "url": "https://deepbac.com/past-exams/math?branch=ge",
+      "detailed": true
+    },
+    {
+      "key": "law",
+      "name": "القانون",
+      "count": 20,
+      "url": "https://deepbac.com/past-exams/law?branch=ge",
+      "detailed": true
+    },
+    {
+      "key": "history",
+      "name": "التاريخ والجغرافيا",
+      "count": 83,
+      "url": "https://deepbac.com/past-exams/history?branch=ge",
+      "detailed": false
+    },
+    {
+      "key": "philosophy",
+      "name": "الفلسفة",
+      "count": 82,
+      "url": "https://deepbac.com/past-exams/philosophy?branch=ge",
+      "detailed": false
+    },
+    {
+      "key": "islamic",
+      "name": "العلوم الإسلامية",
+      "count": 20,
+      "url": "https://deepbac.com/past-exams/islamic?branch=ge",
+      "detailed": false
+    },
+    {
+      "key": "arabic",
+      "name": "اللغة العربية",
+      "count": 60,
+      "url": "https://deepbac.com/past-exams/arabic?branch=ge",
+      "detailed": false
+    },
+    {
+      "key": "french",
+      "name": "اللغة الفرنسية",
+      "count": 61,
+      "url": "https://deepbac.com/past-exams/french?branch=ge",
+      "detailed": false
+    },
+    {
+      "key": "english",
+      "name": "اللغة الإنجليزية",
+      "count": 61,
+      "url": "https://deepbac.com/past-exams/english?branch=ge",
+      "detailed": false
+    }
+  ],
+  "corePastExams": [
+    {
+      "id": "accounting-517",
+      "deepbacExamId": 517,
+      "subjectKey": "accounting",
+      "year": 2026,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/517?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792338709100_1af17eccdb4fcdc2.pdf",
+      "archiveKey": "2026-0"
+    },
+    {
+      "id": "accounting-518",
+      "deepbacExamId": 518,
+      "subjectKey": "accounting",
+      "year": 2025,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/518?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2025-1"
+    },
+    {
+      "id": "accounting-519",
+      "deepbacExamId": 519,
+      "subjectKey": "accounting",
+      "year": 2024,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/519?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2024-2"
+    },
+    {
+      "id": "accounting-520",
+      "deepbacExamId": 520,
+      "subjectKey": "accounting",
+      "year": 2023,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/520?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2023-3"
+    },
+    {
+      "id": "accounting-521",
+      "deepbacExamId": 521,
+      "subjectKey": "accounting",
+      "year": 2022,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/521?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2022-4"
+    },
+    {
+      "id": "accounting-522",
+      "deepbacExamId": 522,
+      "subjectKey": "accounting",
+      "year": 2021,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/522?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2021-5"
+    },
+    {
+      "id": "accounting-523",
+      "deepbacExamId": 523,
+      "subjectKey": "accounting",
+      "year": 2020,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/523?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2020-6"
+    },
+    {
+      "id": "accounting-524",
+      "deepbacExamId": 524,
+      "subjectKey": "accounting",
+      "year": 2019,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/524?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2019-7"
+    },
+    {
+      "id": "accounting-525",
+      "deepbacExamId": 525,
+      "subjectKey": "accounting",
+      "year": 2018,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/525?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2018-8"
+    },
+    {
+      "id": "accounting-526",
+      "deepbacExamId": 526,
+      "subjectKey": "accounting",
+      "year": 2017,
+      "session": "الدورة الاستثنائية",
+      "viewUrl": "https://deepbac.com/past-exams/view/526?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-9"
+    },
+    {
+      "id": "accounting-527",
+      "deepbacExamId": 527,
+      "subjectKey": "accounting",
+      "year": 2017,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/527?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-10"
+    },
+    {
+      "id": "accounting-528",
+      "deepbacExamId": 528,
+      "subjectKey": "accounting",
+      "year": 2016,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/528?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2016-11"
+    },
+    {
+      "id": "accounting-529",
+      "deepbacExamId": 529,
+      "subjectKey": "accounting",
+      "year": 2015,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/529?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2015-12"
+    },
+    {
+      "id": "accounting-530",
+      "deepbacExamId": 530,
+      "subjectKey": "accounting",
+      "year": 2014,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/530?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2014-13"
+    },
+    {
+      "id": "accounting-531",
+      "deepbacExamId": 531,
+      "subjectKey": "accounting",
+      "year": 2013,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/531?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2013-14"
+    },
+    {
+      "id": "accounting-532",
+      "deepbacExamId": 532,
+      "subjectKey": "accounting",
+      "year": 2012,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/532?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2012-15"
+    },
+    {
+      "id": "accounting-533",
+      "deepbacExamId": 533,
+      "subjectKey": "accounting",
+      "year": 2011,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/533?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2011-16"
+    },
+    {
+      "id": "accounting-534",
+      "deepbacExamId": 534,
+      "subjectKey": "accounting",
+      "year": 2010,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/534?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2010-17"
+    },
+    {
+      "id": "accounting-535",
+      "deepbacExamId": 535,
+      "subjectKey": "accounting",
+      "year": 2009,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/535?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2009-18"
+    },
+    {
+      "id": "accounting-536",
+      "deepbacExamId": 536,
+      "subjectKey": "accounting",
+      "year": 2008,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/536?subject_key=accounting&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792339087350_032874657d774871.pdf",
+      "archiveKey": "2008-19"
+    },
+    {
+      "id": "economics-497",
+      "deepbacExamId": 497,
+      "subjectKey": "economics",
+      "year": 2026,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/497?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792337452492_94c2e6678e755c37.pdf",
+      "archiveKey": "2026-0"
+    },
+    {
+      "id": "economics-498",
+      "deepbacExamId": 498,
+      "subjectKey": "economics",
+      "year": 2025,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/498?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2025-1"
+    },
+    {
+      "id": "economics-499",
+      "deepbacExamId": 499,
+      "subjectKey": "economics",
+      "year": 2024,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/499?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2024-2"
+    },
+    {
+      "id": "economics-500",
+      "deepbacExamId": 500,
+      "subjectKey": "economics",
+      "year": 2023,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/500?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2023-3"
+    },
+    {
+      "id": "economics-501",
+      "deepbacExamId": 501,
+      "subjectKey": "economics",
+      "year": 2022,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/501?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2022-4"
+    },
+    {
+      "id": "economics-502",
+      "deepbacExamId": 502,
+      "subjectKey": "economics",
+      "year": 2021,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/502?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2021-5"
+    },
+    {
+      "id": "economics-503",
+      "deepbacExamId": 503,
+      "subjectKey": "economics",
+      "year": 2020,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/503?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2020-6"
+    },
+    {
+      "id": "economics-504",
+      "deepbacExamId": 504,
+      "subjectKey": "economics",
+      "year": 2019,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/504?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2019-7"
+    },
+    {
+      "id": "economics-505",
+      "deepbacExamId": 505,
+      "subjectKey": "economics",
+      "year": 2018,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/505?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2018-8"
+    },
+    {
+      "id": "economics-506",
+      "deepbacExamId": 506,
+      "subjectKey": "economics",
+      "year": 2017,
+      "session": "الدورة الاستثنائية",
+      "viewUrl": "https://deepbac.com/past-exams/view/506?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-9"
+    },
+    {
+      "id": "economics-507",
+      "deepbacExamId": 507,
+      "subjectKey": "economics",
+      "year": 2017,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/507?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-10"
+    },
+    {
+      "id": "economics-508",
+      "deepbacExamId": 508,
+      "subjectKey": "economics",
+      "year": 2016,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/508?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2016-11"
+    },
+    {
+      "id": "economics-509",
+      "deepbacExamId": 509,
+      "subjectKey": "economics",
+      "year": 2015,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/509?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2015-12"
+    },
+    {
+      "id": "economics-510",
+      "deepbacExamId": 510,
+      "subjectKey": "economics",
+      "year": 2014,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/510?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2014-13"
+    },
+    {
+      "id": "economics-511",
+      "deepbacExamId": 511,
+      "subjectKey": "economics",
+      "year": 2013,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/511?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2013-14"
+    },
+    {
+      "id": "economics-512",
+      "deepbacExamId": 512,
+      "subjectKey": "economics",
+      "year": 2012,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/512?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2012-15"
+    },
+    {
+      "id": "economics-513",
+      "deepbacExamId": 513,
+      "subjectKey": "economics",
+      "year": 2011,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/513?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2011-16"
+    },
+    {
+      "id": "economics-514",
+      "deepbacExamId": 514,
+      "subjectKey": "economics",
+      "year": 2010,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/514?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2010-17"
+    },
+    {
+      "id": "economics-515",
+      "deepbacExamId": 515,
+      "subjectKey": "economics",
+      "year": 2009,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/515?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2009-18"
+    },
+    {
+      "id": "economics-516",
+      "deepbacExamId": 516,
+      "subjectKey": "economics",
+      "year": 2008,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/516?subject_key=economics&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792337706166_1d6e042cf3a54dbd.pdf",
+      "archiveKey": "2008-19"
+    },
+    {
+      "id": "law-537",
+      "deepbacExamId": 537,
+      "subjectKey": "law",
+      "year": 2026,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/537?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792402360204_ed10ac1cc9905ba6.pdf",
+      "archiveKey": "2026-0"
+    },
+    {
+      "id": "law-538",
+      "deepbacExamId": 538,
+      "subjectKey": "law",
+      "year": 2025,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/538?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2025-1"
+    },
+    {
+      "id": "law-539",
+      "deepbacExamId": 539,
+      "subjectKey": "law",
+      "year": 2024,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/539?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2024-2"
+    },
+    {
+      "id": "law-540",
+      "deepbacExamId": 540,
+      "subjectKey": "law",
+      "year": 2023,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/540?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2023-3"
+    },
+    {
+      "id": "law-541",
+      "deepbacExamId": 541,
+      "subjectKey": "law",
+      "year": 2022,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/541?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2022-4"
+    },
+    {
+      "id": "law-542",
+      "deepbacExamId": 542,
+      "subjectKey": "law",
+      "year": 2021,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/542?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2021-5"
+    },
+    {
+      "id": "law-543",
+      "deepbacExamId": 543,
+      "subjectKey": "law",
+      "year": 2020,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/543?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2020-6"
+    },
+    {
+      "id": "law-544",
+      "deepbacExamId": 544,
+      "subjectKey": "law",
+      "year": 2019,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/544?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2019-7"
+    },
+    {
+      "id": "law-545",
+      "deepbacExamId": 545,
+      "subjectKey": "law",
+      "year": 2018,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/545?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2018-8"
+    },
+    {
+      "id": "law-546",
+      "deepbacExamId": 546,
+      "subjectKey": "law",
+      "year": 2017,
+      "session": "الدورة الاستثنائية",
+      "viewUrl": "https://deepbac.com/past-exams/view/546?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-9"
+    },
+    {
+      "id": "law-547",
+      "deepbacExamId": 547,
+      "subjectKey": "law",
+      "year": 2017,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/547?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-10"
+    },
+    {
+      "id": "law-548",
+      "deepbacExamId": 548,
+      "subjectKey": "law",
+      "year": 2016,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/548?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2016-11"
+    },
+    {
+      "id": "law-549",
+      "deepbacExamId": 549,
+      "subjectKey": "law",
+      "year": 2015,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/549?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2015-12"
+    },
+    {
+      "id": "law-550",
+      "deepbacExamId": 550,
+      "subjectKey": "law",
+      "year": 2014,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/550?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2014-13"
+    },
+    {
+      "id": "law-551",
+      "deepbacExamId": 551,
+      "subjectKey": "law",
+      "year": 2013,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/551?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2013-14"
+    },
+    {
+      "id": "law-552",
+      "deepbacExamId": 552,
+      "subjectKey": "law",
+      "year": 2012,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/552?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2012-15"
+    },
+    {
+      "id": "law-553",
+      "deepbacExamId": 553,
+      "subjectKey": "law",
+      "year": 2011,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/553?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2011-16"
+    },
+    {
+      "id": "law-554",
+      "deepbacExamId": 554,
+      "subjectKey": "law",
+      "year": 2010,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/554?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2010-17"
+    },
+    {
+      "id": "law-555",
+      "deepbacExamId": 555,
+      "subjectKey": "law",
+      "year": 2009,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/555?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2009-18"
+    },
+    {
+      "id": "law-556",
+      "deepbacExamId": 556,
+      "subjectKey": "law",
+      "year": 2008,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/556?subject_key=law&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792402639412_2112ad8c8dfb4160.pdf",
+      "archiveKey": "2008-19"
+    },
+    {
+      "id": "math-618",
+      "deepbacExamId": 618,
+      "subjectKey": "math",
+      "year": 2026,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/618?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": "https://deepbac.com/uploads/exams/exam_1792424354114_faff8694e027785d.pdf",
+      "archiveKey": "2026-0"
+    },
+    {
+      "id": "math-619",
+      "deepbacExamId": 619,
+      "subjectKey": "math",
+      "year": 2025,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/619?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2025-1"
+    },
+    {
+      "id": "math-620",
+      "deepbacExamId": 620,
+      "subjectKey": "math",
+      "year": 2024,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/620?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2024-2"
+    },
+    {
+      "id": "math-621",
+      "deepbacExamId": 621,
+      "subjectKey": "math",
+      "year": 2023,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/621?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2023-3"
+    },
+    {
+      "id": "math-622",
+      "deepbacExamId": 622,
+      "subjectKey": "math",
+      "year": 2022,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/622?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2022-4"
+    },
+    {
+      "id": "math-623",
+      "deepbacExamId": 623,
+      "subjectKey": "math",
+      "year": 2021,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/623?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2021-5"
+    },
+    {
+      "id": "math-624",
+      "deepbacExamId": 624,
+      "subjectKey": "math",
+      "year": 2020,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/624?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2020-6"
+    },
+    {
+      "id": "math-625",
+      "deepbacExamId": 625,
+      "subjectKey": "math",
+      "year": 2019,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/625?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2019-7"
+    },
+    {
+      "id": "math-626",
+      "deepbacExamId": 626,
+      "subjectKey": "math",
+      "year": 2018,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/626?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2018-8"
+    },
+    {
+      "id": "math-627",
+      "deepbacExamId": 627,
+      "subjectKey": "math",
+      "year": 2017,
+      "session": "الدورة الاستثنائية",
+      "viewUrl": "https://deepbac.com/past-exams/view/627?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-9"
+    },
+    {
+      "id": "math-628",
+      "deepbacExamId": 628,
+      "subjectKey": "math",
+      "year": 2017,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/628?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2017-10"
+    },
+    {
+      "id": "math-629",
+      "deepbacExamId": 629,
+      "subjectKey": "math",
+      "year": 2016,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/629?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2016-11"
+    },
+    {
+      "id": "math-630",
+      "deepbacExamId": 630,
+      "subjectKey": "math",
+      "year": 2015,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/630?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2015-12"
+    },
+    {
+      "id": "math-631",
+      "deepbacExamId": 631,
+      "subjectKey": "math",
+      "year": 2014,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/631?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2014-13"
+    },
+    {
+      "id": "math-632",
+      "deepbacExamId": 632,
+      "subjectKey": "math",
+      "year": 2013,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/632?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2013-14"
+    },
+    {
+      "id": "math-633",
+      "deepbacExamId": 633,
+      "subjectKey": "math",
+      "year": 2012,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/633?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2012-15"
+    },
+    {
+      "id": "math-634",
+      "deepbacExamId": 634,
+      "subjectKey": "math",
+      "year": 2011,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/634?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2011-16"
+    },
+    {
+      "id": "math-635",
+      "deepbacExamId": 635,
+      "subjectKey": "math",
+      "year": 2010,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/635?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2010-17"
+    },
+    {
+      "id": "math-636",
+      "deepbacExamId": 636,
+      "subjectKey": "math",
+      "year": 2009,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/636?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2009-18"
+    },
+    {
+      "id": "math-637",
+      "deepbacExamId": 637,
+      "subjectKey": "math",
+      "year": 2008,
+      "session": "دورة جوان",
+      "viewUrl": "https://deepbac.com/past-exams/view/637?subject_key=math&branch=%D8%AA%D8%B3%D9%8A%D9%8A%D8%B1%20%D9%88%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF",
+      "pdfUrl": null,
+      "archiveKey": "2008-19"
+    }
+  ]
+}

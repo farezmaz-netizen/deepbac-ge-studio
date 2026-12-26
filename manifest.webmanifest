@@ -1,0 +1,19 @@
+{
+  "name": "مسار البكالوريا — تسيير واقتصاد",
+  "short_name": "مسار GE",
+  "description": "تطبيق مراجعة مُعاد هيكلته خصيصاً لشعبة تسيير واقتصاد: المواد العشر، 228 درساً، بنك التمارين، مواضيع البكالوريا 2008–2026، حاسبة المعدل، وأدوات التركيز.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F6F8",
+  "theme_color": "#0C3B56",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

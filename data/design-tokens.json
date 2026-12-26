@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "navy": "#0b3c5d",
+    "navy2": "#174e75",
+    "navyDeep": "#082c45",
+    "cyan": "#1ecad3",
+    "cyan2": "#06b6d4",
+    "amber": "#ffb300",
+    "amberDeep": "#d99700",
+    "tealDark": "#0f766e",
+    "tealDeep": "#073b3a"
+  },
+  "surfaces": {
+    "background": "#f5f7fb",
+    "card": "#ffffff",
+    "surfaceAlt": "#f8fafc",
+    "surfaceSoft": "#f1f5f9",
+    "border": "#e4e8ef",
+    "line": "#e3e9f1",
+    "textPrimary": "#1f2937",
+    "ink": "#0f2233",
+    "muted": "#64748b"
+  },
+  "status": {
+    "success": "#10b981",
+    "successSoft": "#d1fae5",
+    "warning": "#f59e0b",
+    "warningSoft": "#fef3c7",
+    "danger": "#dc2626",
+    "dangerSoft": "#fee2e2"
+  },
+  "subjectColors": {
+    "accounting": "#f59e0b",
+    "economics": "#059669",
+    "math": "#2563eb",
+    "law": "#b45309",
+    "history": "#b91c1c",
+    "philosophy": "#6366f1",
+    "islamic": "#0f766e",
+    "arabic": "#d97706",
+    "french": "#db2777",
+    "english": "#0d9488"
+  },
+  "fonts": {
+    "primary": "Cairo",
+    "secondary": "Tajawal",
+    "fallbacks": [
+      "Segoe UI",
+      "Tahoma",
+      "sans-serif"
+    ]
+  },
+  "radii": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 22,
+    "xxl": 28,
+    "pill": 999
+  },
+  "gradients": {
+    "navbarCta": "linear-gradient(135deg, #1ecad3, #06b6d4)",
+    "heroShowcase": "linear-gradient(160deg, #0d4466 0%, #0b3c5d 48%, #082c45 100%)",
+    "lessonReaderBanner": "linear-gradient(135deg, #0f766e, #115e59 52%, #073b3a)",
+    "exerciseBanner": "linear-gradient(135deg, #0f172a 0%, #0f3f5d 52%, #0f766e 100%)",
+    "exercisesOverview": "linear-gradient(135deg, #0e6ba8, #0b3c5d)",
+    "activeLessonPill": "linear-gradient(135deg, rgba(254, 240, 138, 0.55), rgba(94, 234, 212, 0.45))"
+  }
+}

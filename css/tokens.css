@@ -1,0 +1,139 @@
+/* =====================================================================
+   DeepBac — نسخة شعبة تسيير واقتصاد
+   Exact production design tokens extracted from deepbac.com
+   ===================================================================== */
+
+:root {
+  /* DeepBac Core Brand Tokens */
+  --ap-navy: #0b3c5d;
+  --ap-navy-2: #174e75;
+  --ap-navy-deep: #082c45;
+  --ap-cyan: #1ecad3;
+  --hp-cyan-2: #06b6d4;
+  --hp-cyan-soft: rgba(30, 202, 211, 0.12);
+  --ap-amber: #ffb300;
+  --lp-amber-deep: #d99700;
+
+  /* Neutrals & Surfaces */
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-surface-alt: #f8fafc;
+  --app-surface-soft: #f1f5f9;
+  --app-border: #e4e8ef;
+  --ap-line: #e3e9f1;
+  --ap-ink: #0f2233;
+  --lp-text: #1f2937;
+  --ap-muted: #5b6b7f;
+  --lp-muted: #64748b;
+
+  /* Semantic Status */
+  --app-success: #10b981;
+  --app-success-soft: #d1fae5;
+  --app-success-ink: #047857;
+  --app-warning: #f59e0b;
+  --app-warning-soft: #fef3c7;
+  --app-danger: #dc2626;
+  --app-danger-soft: #fee2e2;
+
+  /* Subject Book Colors (matching deepbac.com --book-color) */
+  --book-accounting: #f59e0b;
+  --book-economics: #059669;
+  --book-math: #2563eb;
+  --book-law: #b45309;
+  --book-history: #b91c1c;
+  --book-philosophy: #6366f1;
+  --book-islamic: #0f766e;
+  --book-arabic: #d97706;
+  --book-french: #db2777;
+  --book-english: #0d9488;
+
+  /* Category Palette */
+  --cat-core-a: #1a73e8;
+  --cat-core-b: #0d47a1;
+  --cat-core-soft: #e8f0fe;
+  --cat-lang-a: #388e3c;
+  --cat-lang-b: #1b5e20;
+  --cat-lang-soft: #e8f5e9;
+  --cat-mem-a: #f57c00;
+  --cat-mem-b: #bf360c;
+  --cat-mem-soft: #fff3e0;
+
+  /* Typography */
+  --font-sans: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-pill: 999px;
+
+  --shadow-xs: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(11, 60, 93, 0.06);
+  --shadow-md: 0 8px 22px rgba(11, 60, 93, 0.14);
+  --shadow-lg: 0 24px 52px -34px rgba(15, 23, 42, 0.42);
+  --shadow-book: 0 6px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 hsla(0, 0%, 100%, 0.1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--lp-text);
+  background: var(--app-bg);
+  min-height: 100vh;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+a {
+  color: var(--ap-navy);
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ap-cyan);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}

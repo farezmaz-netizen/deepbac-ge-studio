@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepBac — شعبة تسيير واقتصاد | نسخة مُعادة الهيكلة</title>
+  <meta name="description" content="تطبيق مراجعة بكالوريا 2027 بتصميم وهوية DeepBac الأصلية ومخصّص حصرياً لشعبة تسيير واقتصاد: 10 مواد، 228 درساً، التمارين، مواضيع 2008–2026، حاسبة المعدل، ونصائح البكالوريا." />
+  <meta name="theme-color" content="#0b3c5d" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <header class="db-navbar">
+    <div class="db-navbar-inner">
+      <a class="db-logo" href="#home" aria-label="DeepBac تسيير واقتصاد">
+        <span class="db-logo-word"><span class="db-logo-deep">Deep</span><span class="db-logo-bac">BAC</span></span>
+        <span class="db-logo-tag">تسيير واقتصاد</span>
+      </a>
+
+      <nav class="db-nav-links" id="desktop-nav" aria-label="القائمة الرئيسية"></nav>
+
+      <div class="db-nav-actions">
+        <button class="navbar-btn-login" id="btn-nav-gpa" data-go="tools">حاسبة المعدل</button>
+        <button class="navbar-btn-register ltr-num" id="btn-nav-xp" data-go="home">0 XP</button>
+        <button class="db-menu-btn" id="menu-toggle-btn" aria-label="القائمة">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="db-mobile-drawer" id="mobile-drawer" aria-label="قائمة الهاتف"></nav>
+
+  <div class="vj-bar">
+    <div class="vj-bar-inner">
+      <span class="vj-dot" aria-hidden="true"></span>
+      <span>نسخة مخصّصة لـ <strong>شعبة تسيير واقتصاد فقط</strong> (10 مواد · 228 درساً · معاملات 2027: 34) — تقدّمك محفوظ محلياً على جهازك</span>
+      <button class="vj-cta" data-go="exercises">ابدأ التمارين</button>
+    </div>
+  </div>
+
+  <main class="db-page" id="page-root"></main>
+
+  <footer class="db-footer">
+    مُعاد الهيكلة اعتماداً على الفهرس والمحتوى العام لمنصة <a href="https://deepbac.com/courses" target="_blank" rel="noopener">DeepBac.com</a> لشعبة تسيير واقتصاد (<code>branch=ge</code>) · صفحة <code>/dashboard</code> الشخصية في الموقع الأصلي تتطلب تسجيل الدخول.
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modal-panel"></div>
+  </div>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
