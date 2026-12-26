@@ -39,8 +39,8 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v4.0 assertions: full 228/228 lessons + Master Tutor + 10/10 in-app exam papers
-assert.equal(bundle.version, '4.0', 'Expected bundle version 4.0');
+// v5.0 assertions: full 228/228 lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams (408 files)
+assert.equal(bundle.version, '5.0', 'Expected bundle version 5.0');
 const fullLessons = bundle.fullLessons;
 assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
 const fullIds = Object.keys(fullLessons);
@@ -67,6 +67,11 @@ for (const s of subjects) {
   const p = bundle.examPapers[s.key];
   assert.ok(p && p.parts?.length > 0 && p.solutionParts?.length > 0, `Missing examPaper parts/solution for ${s.key}`);
 }
+assert.equal(bundle.officialPdfs.length, 204, 'Expected 204 official PDF exam entries');
+for (const item of bundle.officialPdfs) {
+  assert.ok(item.paperUrl.startsWith('https://farezmaz-netizen.github.io/bac-ge-pdfs/'), `Bad paperUrl: ${item.id}`);
+  assert.ok(item.solutionUrl.startsWith('https://farezmaz-netizen.github.io/bac-ge-pdfs/'), `Bad solutionUrl: ${item.id}`);
+}
 
 console.log('ALL_DATA_CHECKS_PASSED', {
   version: bundle.version,
@@ -74,6 +79,8 @@ console.log('ALL_DATA_CHECKS_PASSED', {
   lessons: totalLessons,
   fullLessons: fullIds.length,
   examPapers: Object.keys(bundle.examPapers).length,
+  officialPdfExams: bundle.officialPdfs.length,
+  officialPdfFiles: bundle.officialPdfs.length * 2,
   coefWithPE: coefSum + 1,
   corePastExams: bundle.exams.corePastExams.length,
   quizzes: bundle.practice.quizzes.length,

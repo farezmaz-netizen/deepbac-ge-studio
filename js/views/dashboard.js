@@ -61,16 +61,16 @@ export function renderDashboard() {
         <div>
           <span class="lp-kicker">منصة بكالوريا 2027 · شعبة تسيير واقتصاد فقط</span>
           <h1 class="lp-h1">كل مراجعة <span class="lp-grad">تسيير واقتصاد</span> في مكان واحد</h1>
-          <p class="lp-sub">كل شيء يعمل بالكامل داخل التطبيق دون خروج لمواقع خارجية: 228 درساً مشروحاً، 10 مواضيع بكالوريا بحلولها وسلّم التنقيط، تصدير PDF فوري، الأستاذ الشامل، وحاسبة المعدل الرسمية.</p>
+          <p class="lp-sub">كل شيء مدمج أصلياً داخل التطبيق دون خروج لمواقع خارجية: 228 درساً مشروحاً، 408 ملفات PDF رسمية لبكالوريات 2008–2026 تُفتح بقارئ PDF.js الداخلي، الأستاذ الشامل، وحاسبة المعدل الرسمية.</p>
           <div class="lp-cta-row">
-            <button class="lp-btn-primary" data-nav="exams">المواضيع النموذجية وPDF (10)</button>
+            <button class="lp-btn-primary" data-nav="exams">البكالوريات الرسمية PDF (408)</button>
             <button class="lp-btn-ghost" data-nav="subjects">الدروس الكاملة (228)</button>
             ${state.errorNotebook?.length ? `<button class="btn btn-amber btn-sm" data-nav="tutor/errors">دفتر أخطائي (${state.errorNotebook.length})</button>` : ''}
           </div>
           <div class="lp-stats-strip">
             <div class="lp-stat"><strong class="tabular">228</strong><span>درساً مشروحاً + كتيّبات PDF</span></div>
+            <div class="lp-stat"><strong class="tabular">408</strong><span>ملف PDF رسمي (2008–2026)</span></div>
             <div class="lp-stat"><strong class="tabular">68</strong><span>تمريناً تفاعلياً + 3 محاكيات</span></div>
-            <div class="lp-stat"><strong class="tabular">10</strong><span>مواضيع بكالوريا كاملة بحلولها</span></div>
             <div class="lp-stat"><strong class="tabular">34</strong><span>مجموع المعاملات</span></div>
           </div>
         </div>

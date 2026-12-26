@@ -3,13 +3,13 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=4.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=4.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=4.0';
-import { renderExams, bindExams } from './views/exams.js?v=4.0';
-import { renderTools, bindTools } from './views/tools.js?v=4.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=4.0';
-import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=4.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=5.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=5.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=5.0';
+import { renderExams, bindExams } from './views/exams.js?v=5.0';
+import { renderTools, bindTools } from './views/tools.js?v=5.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=5.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=5.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
@@ -34,12 +34,12 @@ function toast(msg) {
 function openModal(html, onBind) {
   const backdrop = document.querySelector('#modal-backdrop');
   const panel = document.querySelector('#modal-panel');
-  panel.classList.remove('is-doc');
+  panel.classList.remove('is-doc', 'is-pdf');
   panel.innerHTML = html;
   backdrop.classList.add('is-open');
   const close = () => {
     backdrop.classList.remove('is-open');
-    panel.classList.remove('is-doc');
+    panel.classList.remove('is-doc', 'is-pdf');
   };
   panel.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', close));
   if (onBind) onBind(panel, close);
@@ -148,7 +148,7 @@ function initShell() {
   document.querySelector('#modal-backdrop')?.addEventListener('click', (e) => {
     if (e.target.id === 'modal-backdrop') {
       e.target.classList.remove('is-open');
-      document.querySelector('#modal-panel')?.classList.remove('is-doc');
+      document.querySelector('#modal-panel')?.classList.remove('is-doc', 'is-pdf');
     }
   });
 
@@ -160,12 +160,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v8')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v8', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v9')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v9', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=8').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=9').then(reg => reg.update()).catch(() => {});
   }
 
   render();
