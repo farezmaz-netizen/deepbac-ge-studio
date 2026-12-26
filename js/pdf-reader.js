@@ -154,7 +154,9 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
 
       const metaLine = panel.querySelector('#pdf-meta-line');
       if (metaLine) {
-        metaLine.textContent = `${exam.session}${currentBytes() ? ` · ${formatMB(currentBytes())}` : ''} · ${numPages} صفحات${cachedFlag ? ' · محفوظ دون إنترنت ✓' : ''}`;
+        const pageWord = numPages >= 3 && numPages <= 10 ? 'صفحات' : numPages === 2 ? 'صفحتان' : 'صفحة';
+        const pageLabel = numPages === 2 ? 'صفحتان' : `${numPages} ${pageWord}`;
+        metaLine.textContent = `${exam.session}${currentBytes() ? ` · ${formatMB(currentBytes())}` : ''} · ${pageLabel}${cachedFlag ? ' · محفوظ دون إنترنت ✓' : ''}`;
       }
 
       const containerWidth = Math.max(280, (stage.clientWidth || 820) - 32);

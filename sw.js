@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v9';
+const CACHE_NAME = 'bac-ge-studio-v10';
 const ASSETS = [
   './',
   './index.html',
