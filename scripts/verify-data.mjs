@@ -39,11 +39,41 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
+// v3.0 assertions: full 228/228 lesson content + Master Tutor
+assert.equal(bundle.version, '3.0', 'Expected bundle version 3.0');
+const fullLessons = bundle.fullLessons;
+assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
+const fullIds = Object.keys(fullLessons);
+assert.equal(fullIds.length, 228, 'Expected 228 full lessons');
+for (const id of lessonIds) {
+  assert.ok(id in fullLessons, `Missing full lesson content for ${id}`);
+  const d = fullLessons[id];
+  assert.ok(d.overview && d.overview.length >= 20, `Empty/short overview for ${id}`);
+  assert.ok(Array.isArray(d.keyPoints) && d.keyPoints.length > 0, `Missing keyPoints for ${id}`);
+  assert.ok(d.trick && d.trick.length >= 10, `Missing trick for ${id}`);
+  const raw = JSON.stringify(d);
+  assert.ok(!raw.includes('تتطلب حساباً') && !raw.includes('هيكل فقط'), `Placeholder found in ${id}`);
+}
+for (const id of fullIds) {
+  assert.ok(lessonIds.has(id), `Extra unknown full lesson id: ${id}`);
+}
+assert.equal(Object.keys(bundle.masterLessons.subjects).length, 10, 'Expected 10 master lesson subjects');
+assert.equal(bundle.tutor.exercises.length, 45, 'Expected 45 tutor exercises');
+const simParts = bundle.tutor.bacSimulations.reduce((acc, s) => acc + s.subParts.length, 0);
+assert.equal(bundle.tutor.bacSimulations.length, 3, 'Expected 3 BAC simulations');
+assert.equal(simParts, 11, 'Expected 11 BAC simulation subParts');
+
 console.log('ALL_DATA_CHECKS_PASSED', {
+  version: bundle.version,
   subjects: subjects.length,
   lessons: totalLessons,
+  fullLessons: fullIds.length,
   coefWithPE: coefSum + 1,
   corePastExams: bundle.exams.corePastExams.length,
   quizzes: bundle.practice.quizzes.length,
-  flashcards: bundle.practice.flashcards.length
+  flashcards: bundle.practice.flashcards.length,
+  masterSubjects: Object.keys(bundle.masterLessons.subjects).length,
+  tutorExercises: bundle.tutor.exercises.length,
+  simulations: bundle.tutor.bacSimulations.length,
+  simulationSubParts: simParts
 });

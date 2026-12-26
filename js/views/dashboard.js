@@ -61,15 +61,15 @@ export function renderDashboard() {
         <div>
           <span class="lp-kicker">منصة بكالوريا 2027 · شعبة تسيير واقتصاد فقط</span>
           <h1 class="lp-h1">كل مراجعة <span class="lp-grad">تسيير واقتصاد</span> في مكان واحد</h1>
-          <p class="lp-sub">واجهة مطابقة لهوية DeepBac التعليمية ومُعادة الهيكلة بالكامل لشعبتك وحدها: المواد العشر مرتبة حسب وزن المعامل، 228 درساً، بنك التمارين، أرشيف 2008–2026، وحاسبة المعدل الرسمية.</p>
+          <p class="lp-sub">واجهة مطابقة لهوية DeepBac التعليمية ومُعادة الهيكلة بالكامل لشعبتك وحدها: المواد العشر مرتبة حسب وزن المعامل، 228 درساً مشروحاً بالكامل، الأستاذ الشامل ودفتر أخطائك، أرشيف 2008–2026، وحاسبة المعدل الرسمية.</p>
           <div class="lp-cta-row">
             <button class="lp-btn-primary" data-nav="tutor">ابدأ مع الأستاذ الشامل (20/20)</button>
-            <button class="lp-btn-ghost" data-nav="subjects">تصفّح الدروس (228)</button>
+            <button class="lp-btn-ghost" data-nav="subjects">تصفّح الدروس الكاملة (228)</button>
             ${state.errorNotebook?.length ? `<button class="btn btn-amber btn-sm" data-nav="tutor/errors">دفتر أخطائي (${state.errorNotebook.length})</button>` : ''}
           </div>
           <div class="lp-stats-strip">
-            <div class="lp-stat"><strong class="tabular">+228</strong><span>درساً ملخّصاً ومفهرساً</span></div>
-            <div class="lp-stat"><strong class="tabular">+10,367</strong><span>تمريناً في DeepBac</span></div>
+            <div class="lp-stat"><strong class="tabular">228</strong><span>درساً مشروحاً بالكامل</span></div>
+            <div class="lp-stat"><strong class="tabular">68</strong><span>تمريناً تفاعلياً + 3 محاكيات</span></div>
             <div class="lp-stat"><strong class="tabular">2008–2026</strong><span>مواضيع البكالوريا والحلول</span></div>
             <div class="lp-stat"><strong class="tabular">34</strong><span>مجموع المعاملات</span></div>
           </div>

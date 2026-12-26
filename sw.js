@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v5';
+const CACHE_NAME = 'bac-ge-studio-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,13 @@ const ASSETS = [
   './js/data/wellness.js',
   './js/data/master-lessons.js',
   './js/data/tutor-exercises.js',
+  './js/data/lessons/index.js',
+  './js/data/lessons/accounting.js',
+  './js/data/lessons/economics.js',
+  './js/data/lessons/math.js',
+  './js/data/lessons/law.js',
+  './js/data/lessons/humanities.js',
+  './js/data/lessons/languages.js',
   './js/views/dashboard.js',
   './js/views/subjects.js',
   './js/views/exercises.js',
@@ -40,7 +47,17 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => caches.match('./index.html')))
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
