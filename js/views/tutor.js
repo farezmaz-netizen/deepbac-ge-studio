@@ -190,7 +190,7 @@ function renderExerciseCard(ex, list) {
           <div class="tutor-steps-box">
             <strong>الحل النموذجي المرتب خطوة بخطوة:</strong>
             <ol>
-              ${ex.steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}
+              ${ex.steps.map(st => `<li>${escapeHtml(st.replace(/^\d+\.\s*/, ''))}</li>`).join('')}
             </ol>
           </div>
         </div>
