@@ -189,6 +189,10 @@ export function renderDashboard() {
               <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;">🧘</div>
               <div><strong style="font-size:.88rem;display:block;color:var(--ap-navy);">نصائح البكالوريا</strong><span style="font-size:.74rem;color:var(--lp-muted);">بومودورو + تنفّس</span></div>
             </button>
+            <button class="ex-subject-card" style="grid-column:1 / -1;grid-template-columns:40px minmax(0,1fr);padding:12px;border-color:#06b6d4;background:#ecfeff;" data-nav="library">
+              <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;background:#cffafe;">📂</div>
+              <div><strong style="font-size:.9rem;display:block;color:var(--ap-navy);">ملفاتي الخاصة (أضف وثبّت PDF أو صور أو أي صيغة)</strong><span style="font-size:.75rem;color:#0e7490;">حفظ دائم على هاتفك + قراءة عربية 100% دقيقة</span></div>
+            </button>
           </div>
         </div>
       </section>

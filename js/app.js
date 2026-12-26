@@ -3,21 +3,23 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=5.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=5.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=5.0';
-import { renderExams, bindExams } from './views/exams.js?v=5.2';
-import { renderTools, bindTools } from './views/tools.js?v=5.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=5.0';
-import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=5.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=6.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=6.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=6.0';
+import { renderExams, bindExams } from './views/exams.js?v=6.0';
+import { renderLibrary, bindLibrary } from './views/library.js?v=6.0';
+import { renderTools, bindTools } from './views/tools.js?v=6.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=6.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=6.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
   { route: 'tutor', match: 'tutor', label: 'الأستاذ الشامل' },
   { route: 'subjects', match: 'subjects', label: 'الدروس' },
   { route: 'exercises', match: 'exercises', label: 'التمارين' },
-  { route: 'exams', match: 'exams', label: 'مواضيع البكالوريا' },
-  { route: 'wellness', match: 'wellness', label: 'نصائح البكالوريا' }
+  { route: 'exams', match: 'exams', label: 'البكالوريات PDF' },
+  { route: 'library', match: 'library', label: 'ملفاتي' },
+  { route: 'wellness', match: 'wellness', label: 'نصائح' }
 ];
 
 let toastTimer = null;
@@ -109,6 +111,10 @@ function render() {
       root.innerHTML = renderExams();
       bindExams(root, ctx);
       break;
+    case 'library':
+      root.innerHTML = renderLibrary();
+      bindLibrary(root, ctx);
+      break;
     case 'tools':
       root.innerHTML = renderTools();
       bindTools(root, ctx);
@@ -160,12 +166,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v11')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v11', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v12')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v12', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=11').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=12').then(reg => reg.update()).catch(() => {});
   }
 
   render();

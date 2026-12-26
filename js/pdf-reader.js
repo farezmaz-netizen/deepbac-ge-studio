@@ -84,7 +84,7 @@ function formatMB(bytes) {
 export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper', openModal, toast }) {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   let kind = initialKind; // 'paper' | 'solution'
-  let mode = isMobile ? 'canvas' : 'iframe'; // iframe gives native crisp Arabic shaping on desktop; PDF.js works on mobile
+  let mode = isMobile ? 'launcher' : 'iframe'; // never force PDF.js canvas on mobile where Arabic glyphs break!
   let zoom = 1.0;
   let cachedFlag = false;
   let numPages = 0;
@@ -119,17 +119,21 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
           <button class="btn btn-sm ${kind === 'paper' ? 'btn-primary' : 'btn-secondary'}" id="pdf-tab-paper">الموضوع</button>
           <button class="btn btn-sm ${kind === 'solution' ? 'btn-navy' : 'btn-secondary'}" id="pdf-tab-sol">الحل الرسمي</button>
         </div>
-        <button class="btn btn-secondary btn-sm" id="pdf-toggle-mode" title="تبديل محرك العرض">${mode === 'canvas' ? 'عارض المتصفح' : 'قارئ PDF.js'}</button>
-        <button class="btn btn-secondary btn-sm" id="pdf-zoom-out" ${mode !== 'canvas' ? 'disabled' : ''} aria-label="تصغير">−</button>
-        <span id="pdf-zoom-lbl" class="tabular" style="font-size:.76rem;font-weight:800;min-width:38px;text-align:center;">${Math.round(zoom * 100)}%</span>
-        <button class="btn btn-secondary btn-sm" id="pdf-zoom-in" ${mode !== 'canvas' ? 'disabled' : ''} aria-label="تكبير">+</button>
+        <a class="btn btn-primary btn-sm" href="${currentUrl()}" target="_blank" rel="noopener">قارئ الهاتف (100%)</a>
+        <button class="btn btn-secondary btn-sm" id="pdf-toggle-mode" title="تبديل محرك العرض">${mode === 'canvas' ? 'عارض المتصفح' : 'PDF.js (اختياري)'}</button>
+        ${mode === 'canvas' ? `
+          <button class="btn btn-secondary btn-sm" id="pdf-zoom-out" aria-label="تصغير">−</button>
+          <span id="pdf-zoom-lbl" class="tabular" style="font-size:.76rem;font-weight:800;min-width:38px;text-align:center;">${Math.round(zoom * 100)}%</span>
+          <button class="btn btn-secondary btn-sm" id="pdf-zoom-in" aria-label="تكبير">+</button>
+        ` : ''}
         <button class="btn ${cachedFlag ? 'btn-navy' : 'btn-secondary'} btn-sm" id="pdf-offline-btn">${cachedFlag ? 'محفوظ ✓' : 'حفظ أوفلاين'}</button>
         <button class="btn btn-amber btn-sm" id="pdf-dl-btn">تحميل PDF</button>
         <button class="btn btn-secondary btn-sm" data-close-modal>إغلاق</button>
       </div>
     </div>
+    ${mode === 'canvas' ? `<div style="background:#fef3c7;color:#78350f;font-size:.78rem;font-weight:700;padding:6px 14px;text-align:center;border-bottom:1px solid #fcd34d;">تنبيه: قد تظهر بعض الحروف العربية غير متصلة بشكل صحيح في وضع PDF.js — لرؤية عربية دقيقة 100% اضغط «قارئ الهاتف (100%)» أو «تحميل PDF».</div>` : ''}
     <div id="pdf-stage" class="pdf-stage">
-      <div class="pdf-loading">جارٍ تحميل وثيقة PDF الرسمية داخل التطبيق...</div>
+      <div class="pdf-loading">جارٍ تجهيز وثيقة PDF الرسمية...</div>
     </div>
   `;
 
@@ -146,6 +150,36 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
     if (offBtn) {
       offBtn.textContent = cachedFlag ? 'محفوظ ✓' : 'حفظ أوفلاين';
       offBtn.className = `btn ${cachedFlag ? 'btn-navy' : 'btn-secondary'} btn-sm`;
+    }
+
+    if (mode === 'launcher') {
+      let openHref = url;
+      if (cachedFlag) {
+        try {
+          const { bytes } = await fetchPdfBytes(url);
+          if (token !== currentRenderToken) return;
+          openHref = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+        } catch {}
+      }
+      stage.innerHTML = `
+        <div class="lib-launcher-card">
+          <div style="font-size:3rem;">📄</div>
+          <h2>بكالوريا ${exam.year} — ${escapeHtml(subjectName)} (${kind === 'solution' ? 'الحل النموذجي' : 'الموضوع'})</h2>
+          <p>لضمان <strong>قراءة عربية واضحة 100%</strong> بدون أي تقطّع في الحروف على هاتفك، افتح الملف مباشرةً بقارئ هاتفك الأصلي أو حمّله ثم ثبّته في تبويب «ملفاتي».</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+            <a class="btn btn-primary" href="${openHref}" target="_blank" rel="noopener">فتح بقارئ الهاتف الأصلي (100% دقيق)</a>
+            <button class="btn btn-amber" id="pdf-launch-dl">تحميل PDF إلى الهاتف</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+            <button class="btn btn-secondary btn-sm" id="pdf-launch-inline">معاينة داخل التطبيق</button>
+            <button class="btn btn-secondary btn-sm" id="pdf-launch-js">تجربة PDF.js (اختياري)</button>
+          </div>
+        </div>
+      `;
+      stage.querySelector('#pdf-launch-dl')?.addEventListener('click', () => panel.querySelector('#pdf-dl-btn')?.click());
+      stage.querySelector('#pdf-launch-inline')?.addEventListener('click', () => { mode = 'iframe'; refresh(panel); });
+      stage.querySelector('#pdf-launch-js')?.addEventListener('click', () => { mode = 'canvas'; refresh(panel); });
+      return;
     }
 
     if (mode === 'iframe') {

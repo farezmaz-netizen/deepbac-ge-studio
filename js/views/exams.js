@@ -9,7 +9,7 @@ import { OFFICIAL_BAC_PDFS, OFFICIAL_PDF_STATS } from '../data/official-pdfs.js'
 import { IN_APP_EXAM_PAPERS } from '../data/exam-papers.js';
 import { BAC_SIMULATIONS } from '../data/tutor-exercises.js';
 import { buildExamPaperDoc, openDocModal, printDocumentHtml } from '../pdf.js';
-import { openOfficialPdfReader } from '../pdf-reader.js?v=5.2';
+import { openOfficialPdfReader } from '../pdf-reader.js?v=6.0';
 import { state, toggleExamSolved, saveState, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 
@@ -158,12 +158,15 @@ export function renderExams() {
             <div>
               <span class="badge badge-cyan" style="margin-bottom:8px;">408 ملفات PDF رسمية (2008–2026) · مدمجة أصلياً داخل التطبيق</span>
               <h1 style="font-size:1.7rem;font-weight:900;color:var(--ap-navy);margin-bottom:6px;">${escapeHtml(subjObj.name)}</h1>
-              <p style="font-size:.92rem;color:var(--lp-muted);">اضغط على أي دورة لفتح <strong>الموضوع الرسمي</strong> أو <strong>الحل النموذجي</strong> مباشرة داخل قارئ PDF.js المدمج، مع التكبير والتحميل والحفظ للعمل دون إنترنت.</p>
+              <p style="font-size:.92rem;color:var(--lp-muted);">اضغط على أي دورة لفتح <strong>الموضوع الرسمي</strong> أو <strong>الحل النموذجي</strong> بقارئ متصفحك/هاتفك الأصلي لرؤية عربية دقيقة 100%، أو أضف وثبّت ملفاتك المحمّلة في «ملفاتي».</p>
             </div>
-            ${sim
-              ? `<button class="lp-btn-primary" style="padding:10px 18px;font-size:.86rem;" data-nav="tutor/simulations">المحاكي التفاعلي بتصحيح آلي</button>`
-              : `<button class="lp-btn-primary" style="padding:10px 18px;font-size:.86rem;" data-nav="tutor/practice/${examSubj}">تمارين المادة مع الأستاذ</button>`
-            }
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${sim
+                ? `<button class="lp-btn-primary" style="padding:10px 16px;font-size:.84rem;" data-nav="tutor/simulations">المحاكي التفاعلي</button>`
+                : `<button class="lp-btn-primary" style="padding:10px 16px;font-size:.84rem;" data-nav="tutor/practice/${examSubj}">تمارين المادة</button>`
+              }
+              <button class="btn btn-amber btn-sm" style="padding:10px 16px;font-size:.84rem;" data-nav="library">📂 أضف ملفاتك من الهاتف</button>
+            </div>
           </div>
         </section>
 
