@@ -6,7 +6,7 @@ import { state } from './state.js';
 import { renderDashboard, bindDashboard } from './views/dashboard.js?v=5.0';
 import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=5.0';
 import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=5.0';
-import { renderExams, bindExams } from './views/exams.js?v=5.0';
+import { renderExams, bindExams } from './views/exams.js?v=5.2';
 import { renderTools, bindTools } from './views/tools.js?v=5.0';
 import { renderWellness, bindWellness } from './views/wellness.js?v=5.0';
 import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=5.0';
@@ -160,12 +160,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v9')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v9', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v11')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v11', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=9').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=11').then(reg => reg.update()).catch(() => {});
   }
 
   render();

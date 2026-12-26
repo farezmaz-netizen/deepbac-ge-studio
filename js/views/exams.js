@@ -9,7 +9,7 @@ import { OFFICIAL_BAC_PDFS, OFFICIAL_PDF_STATS } from '../data/official-pdfs.js'
 import { IN_APP_EXAM_PAPERS } from '../data/exam-papers.js';
 import { BAC_SIMULATIONS } from '../data/tutor-exercises.js';
 import { buildExamPaperDoc, openDocModal, printDocumentHtml } from '../pdf.js';
-import { openOfficialPdfReader } from '../pdf-reader.js';
+import { openOfficialPdfReader } from '../pdf-reader.js?v=5.2';
 import { state, toggleExamSolved, saveState, escapeHtml } from '../state.js';
 import { ICONS } from '../icons.js';
 

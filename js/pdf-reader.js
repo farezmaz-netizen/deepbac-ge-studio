@@ -82,8 +82,9 @@ function formatMB(bytes) {
  * Opens the native integrated official BAC PDF reader inside the app modal.
  */
 export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper', openModal, toast }) {
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   let kind = initialKind; // 'paper' | 'solution'
-  let mode = 'canvas';    // 'canvas' (PDF.js — works on mobile & desktop!) | 'iframe'
+  let mode = isMobile ? 'canvas' : 'iframe'; // iframe gives native crisp Arabic shaping on desktop; PDF.js works on mobile
   let zoom = 1.0;
   let cachedFlag = false;
   let numPages = 0;
@@ -91,6 +92,19 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
   const currentUrl = () => (kind === 'solution' ? exam.solutionUrl : exam.paperUrl);
   const currentBytes = () => (kind === 'solution' ? exam.solutionBytes : exam.paperBytes);
   const currentFileName = () => `bac-${exam.subjectKey}-${exam.year}-${exam.sessionSlug}-${kind}.pdf`;
+  const formatMeta = () => {
+    const parts = [escapeHtml(exam.session)];
+    if (currentBytes()) parts.push(`<span class="ltr-num">${formatMB(currentBytes())}</span>`);
+    if (numPages) {
+      const lbl = numPages === 2 ? 'صفحتان' : `${numPages} ${numPages >= 3 && numPages <= 10 ? 'صفحات' : 'صفحة'}`;
+      parts.push(lbl);
+    } else if (exam.pages && kind === 'paper') {
+      const lbl = exam.pages === 2 ? 'صفحتان' : `${exam.pages} ${exam.pages >= 3 && exam.pages <= 10 ? 'صفحات' : 'صفحة'}`;
+      parts.push(lbl);
+    }
+    if (cachedFlag) parts.push('محفوظ دون إنترنت ✓');
+    return parts.join(' · ');
+  };
 
   const renderShell = () => `
     <div class="doc-modal-bar pdf-reader-bar">
@@ -98,9 +112,7 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
         <strong style="display:block;color:var(--ap-navy);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
           بكالوريا ${exam.year} — ${escapeHtml(subjectName)} (${kind === 'solution' ? 'الحل النموذجي الرسمي' : 'الموضوع الرسمي'})
         </strong>
-        <span id="pdf-meta-line" style="font-size:.75rem;color:var(--lp-muted);">
-          ${escapeHtml(exam.session)}${currentBytes() ? ` · ${formatMB(currentBytes())}` : ''}${numPages ? ` · ${numPages} صفحة` : ''}${cachedFlag ? ' · محفوظ دون إنترنت ✓' : ''}
-        </span>
+        <span id="pdf-meta-line" style="font-size:.75rem;color:var(--lp-muted);">${formatMeta()}</span>
       </div>
       <div class="pdf-toolbar-actions">
         <div class="pdf-seg-group" role="tablist" aria-label="التبديل بين الموضوع والحل">
@@ -137,6 +149,15 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
     }
 
     if (mode === 'iframe') {
+      if (cachedFlag) {
+        try {
+          const { bytes } = await fetchPdfBytes(url);
+          if (token !== currentRenderToken) return;
+          const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          stage.innerHTML = `<iframe class="pdf-iframe" src="${blobUrl}#toolbar=1&view=FitH" title="PDF Viewer"></iframe>`;
+          return;
+        } catch {}
+      }
       stage.innerHTML = `<iframe class="pdf-iframe" src="${url}#toolbar=1&view=FitH" title="PDF Viewer"></iframe>`;
       return;
     }
@@ -154,9 +175,7 @@ export function openOfficialPdfReader({ exam, subjectName, initialKind = 'paper'
 
       const metaLine = panel.querySelector('#pdf-meta-line');
       if (metaLine) {
-        const pageWord = numPages >= 3 && numPages <= 10 ? 'صفحات' : numPages === 2 ? 'صفحتان' : 'صفحة';
-        const pageLabel = numPages === 2 ? 'صفحتان' : `${numPages} ${pageWord}`;
-        metaLine.textContent = `${exam.session}${currentBytes() ? ` · ${formatMB(currentBytes())}` : ''} · ${pageLabel}${cachedFlag ? ' · محفوظ دون إنترنت ✓' : ''}`;
+        metaLine.innerHTML = formatMeta();
       }
 
       const containerWidth = Math.max(280, (stage.clientWidth || 820) - 32);
