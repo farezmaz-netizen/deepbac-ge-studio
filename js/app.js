@@ -3,13 +3,13 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js';
-import { renderExams, bindExams } from './views/exams.js';
-import { renderTools, bindTools } from './views/tools.js';
-import { renderWellness, bindWellness } from './views/wellness.js';
-import { renderTutor, bindTutor, setTutorTab } from './views/tutor.js';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=3.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=3.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=3.0';
+import { renderExams, bindExams } from './views/exams.js?v=3.0';
+import { renderTools, bindTools } from './views/tools.js?v=3.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=3.0';
+import { renderTutor, bindTutor, setTutorTab } from './views/tutor.js?v=3.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
@@ -150,7 +150,14 @@ function initShell() {
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v7')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v7', '1');
+        location.reload();
+      }
+    });
+    navigator.serviceWorker.register('./sw.js?v=7').then(reg => reg.update()).catch(() => {});
   }
 
   render();

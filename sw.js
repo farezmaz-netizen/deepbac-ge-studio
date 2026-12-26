@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v6';
+const CACHE_NAME = 'bac-ge-studio-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -58,6 +58,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html')))
   );
 });
