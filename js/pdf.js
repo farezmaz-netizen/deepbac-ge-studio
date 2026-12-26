@@ -146,8 +146,10 @@ export function buildExercisesDoc(subjectName, tutorExercises = [], quickQuizzes
 }
 
 export function buildExamPaperDoc(paper, mode = 'both') {
+  const isLtr = paper.subjectKey === 'french' || paper.subjectKey === 'english';
+  const dirAttr = isLtr ? ' dir="ltr" style="direction:ltr;text-align:left;"' : '';
   const questionHtml = paper.parts.map(p => `
-    <section class="doc-sec">
+    <section class="doc-sec"${dirAttr}>
       <h3>${escapeHtml(p.title)}</h3>
       ${p.body ? `<p>${escapeHtml(p.body)}</p>` : ''}
       ${p.table ? renderTable(p.table.headers, p.table.rows) : ''}
@@ -156,7 +158,7 @@ export function buildExamPaperDoc(paper, mode = 'both') {
   `).join('');
 
   const solutionHtml = paper.solutionParts.map(p => `
-    <section class="doc-sec">
+    <section class="doc-sec"${dirAttr}>
       <h3>${escapeHtml(p.title)}</h3>
       ${p.table ? renderTable(p.table.headers, p.table.rows) : ''}
       ${p.steps?.length ? `<ul class="doc-plain-list">${p.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
