@@ -3,21 +3,23 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=6.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=6.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=6.0';
-import { renderExams, bindExams } from './views/exams.js?v=6.0';
-import { renderLibrary, bindLibrary } from './views/library.js?v=6.0';
-import { renderTools, bindTools } from './views/tools.js?v=6.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=6.0';
-import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=6.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=7.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=7.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=7.0';
+import { renderExams, bindExams } from './views/exams.js?v=7.0';
+import { renderLibrary, bindLibrary } from './views/library.js?v=7.0';
+import { renderMemory, bindMemory, setMemoryTab, stopMemoryTimers } from './views/memory.js?v=7.0';
+import { renderTools, bindTools } from './views/tools.js?v=7.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=7.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=7.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
-  { route: 'tutor', match: 'tutor', label: 'الأستاذ الشامل' },
+  { route: 'tutor', match: 'tutor', label: 'الأستاذ' },
   { route: 'subjects', match: 'subjects', label: 'الدروس' },
   { route: 'exercises', match: 'exercises', label: 'التمارين' },
-  { route: 'exams', match: 'exams', label: 'البكالوريات PDF' },
+  { route: 'exams', match: 'exams', label: 'البكالوريات' },
+  { route: 'memory', match: 'memory', label: 'الذاكرة والخيال' },
   { route: 'library', match: 'library', label: 'ملفاتي' },
   { route: 'wellness', match: 'wellness', label: 'نصائح' }
 ];
@@ -78,12 +80,18 @@ function render() {
   const root = document.querySelector('#page-root');
   if (!root) return;
 
+  if (section !== 'memory') {
+    stopMemoryTimers();
+  }
   if (section === 'exercises') {
     setExercisesTab(param === 'cards' ? 'cards' : param === 'bank' ? 'bank' : 'quiz');
   }
   if (section === 'tutor') {
     if (param) setTutorTab(param);
     if (param2) setTutorSubject(param2);
+  }
+  if (section === 'memory' && param) {
+    setMemoryTab(param);
   }
 
   updateChrome(section, param);
@@ -110,6 +118,10 @@ function render() {
     case 'exams':
       root.innerHTML = renderExams();
       bindExams(root, ctx);
+      break;
+    case 'memory':
+      root.innerHTML = renderMemory();
+      bindMemory(root, ctx);
       break;
     case 'library':
       root.innerHTML = renderLibrary();
@@ -166,12 +178,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v12')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v12', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v13')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v13', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=12').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=13').then(reg => reg.update()).catch(() => {});
   }
 
   render();

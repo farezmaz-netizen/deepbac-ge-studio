@@ -61,10 +61,10 @@ export function renderDashboard() {
         <div>
           <span class="lp-kicker">منصة بكالوريا 2027 · شعبة تسيير واقتصاد فقط</span>
           <h1 class="lp-h1">كل مراجعة <span class="lp-grad">تسيير واقتصاد</span> في مكان واحد</h1>
-          <p class="lp-sub">كل شيء مدمج أصلياً داخل التطبيق دون خروج لمواقع خارجية: 228 درساً مشروحاً، 408 ملفات PDF رسمية لبكالوريات 2008–2026 تُفتح بقارئ PDF.js الداخلي، الأستاذ الشامل، وحاسبة المعدل الرسمية.</p>
+          <p class="lp-sub">كل شيء مدمج أصلياً داخل التطبيق: 228 درساً مشروحاً، 408 ملفات PDF رسمية (2008–2026) تُفتح بقارئ الجهاز الأصلي وPDF.js، الأستاذ الشامل، <strong>مختبر الذاكرة والخيال</strong>، و43 مصدراً موثقاً.</p>
           <div class="lp-cta-row">
-            <button class="lp-btn-primary" data-nav="exams">البكالوريات الرسمية PDF (408)</button>
-            <button class="lp-btn-ghost" data-nav="subjects">الدروس الكاملة (228)</button>
+            <button class="lp-btn-primary" data-nav="memory">مختبر الذاكرة واللعب (جديد)</button>
+            <button class="lp-btn-ghost" data-nav="exams">البكالوريات PDF (408)</button>
             ${state.errorNotebook?.length ? `<button class="btn btn-amber btn-sm" data-nav="tutor/errors">دفتر أخطائي (${state.errorNotebook.length})</button>` : ''}
           </div>
           <div class="lp-stats-strip">
@@ -188,6 +188,14 @@ export function renderDashboard() {
             <button class="ex-subject-card" style="grid-template-columns:40px minmax(0,1fr);padding:12px;" data-nav="wellness">
               <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;">🧘</div>
               <div><strong style="font-size:.88rem;display:block;color:var(--ap-navy);">نصائح البكالوريا</strong><span style="font-size:.74rem;color:var(--lp-muted);">بومودورو + تنفّس</span></div>
+            </button>
+            <button class="ex-subject-card" style="grid-column:1 / -1;grid-template-columns:40px minmax(0,1fr);padding:12px;border-color:#6366f1;background:linear-gradient(135deg,#eef2ff,#f0fdfa);" data-nav="memory">
+              <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;background:#e0e7ff;">🏰</div>
+              <div><strong style="font-size:.9rem;display:block;color:var(--ap-navy);">مختبر الذاكرة والخيال (قصور الذاكرة · SM-2 · فاينمان · لعبة 20/20)</strong><span style="font-size:.75rem;color:#4338ca;">أقوى تقنيات الذاكرة العالمية + تحديات ومكافآت يومية</span></div>
+            </button>
+            <button class="ex-subject-card" style="grid-column:1 / -1;grid-template-columns:40px minmax(0,1fr);padding:12px;border-color:#0f766e;background:#f0fdfa;" data-nav="memory/sources">
+              <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;background:#ccfbf1;">🌐</div>
+              <div><strong style="font-size:.9rem;display:block;color:var(--ap-navy);">دليل المصادر الموثوقة (43 مصدراً: مواقع · يوتيوب · تيليغرام · فيسبوك)</strong><span style="font-size:.75rem;color:#0f766e;">مع قاعدة 1+1+1 لحمايتك من التشتت</span></div>
             </button>
             <button class="ex-subject-card" style="grid-column:1 / -1;grid-template-columns:40px minmax(0,1fr);padding:12px;border-color:#06b6d4;background:#ecfeff;" data-nav="library">
               <div class="ex-icon-box" style="width:40px;height:40px;font-size:1.1rem;background:#cffafe;">📂</div>

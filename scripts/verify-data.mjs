@@ -39,8 +39,8 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v5.0 assertions: full 228/228 lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams (408 files)
-assert.equal(bundle.version, '5.0', 'Expected bundle version 5.0');
+// v7.0 assertions: full 228/228 lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
+assert.equal(bundle.version, '7.0', 'Expected bundle version 7.0');
 const fullLessons = bundle.fullLessons;
 assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
 const fullIds = Object.keys(fullLessons);
@@ -73,6 +73,36 @@ for (const item of bundle.officialPdfs) {
   assert.ok(item.solutionUrl.startsWith('https://farezmaz-netizen.github.io/bac-ge-pdfs/'), `Bad solutionUrl: ${item.id}`);
 }
 
+// Curated Sources checks
+assert.ok(Array.isArray(bundle.curatedSources) && bundle.curatedSources.length === 43, 'Expected 43 curatedSources');
+const platCounts = { website: 0, youtube: 0, telegram: 0, facebook: 0 };
+const srcIds = new Set();
+for (const src of bundle.curatedSources) {
+  assert.ok(!srcIds.has(src.id), `Duplicate source id: ${src.id}`);
+  srcIds.add(src.id);
+  assert.ok(src.url.startsWith('https://'), `Bad source URL: ${src.id}`);
+  assert.ok(src.platform in platCounts, `Unknown platform: ${src.platform}`);
+  platCounts[src.platform] += 1;
+}
+assert.deepEqual(platCounts, { website: 12, youtube: 20, telegram: 6, facebook: 5 }, 'Unexpected platform counts');
+assert.equal(bundle.antiDistractionRule?.length, 3, 'Expected 3 antiDistractionRule steps');
+
+// Memory Lab checks
+const ml = bundle.memoryLab;
+assert.ok(ml && typeof ml === 'object', 'Missing bundle.memoryLab');
+assert.equal(ml.palaces.length, 3, 'Expected 3 memory palaces');
+const totalLoci = ml.palaces.reduce((acc, p) => acc + p.loci.length, 0);
+assert.equal(totalLoci, 19, 'Expected 19 memory palace loci');
+assert.equal(ml.srsDeck.length, 30, 'Expected 30 SM-2 SRS cards');
+assert.equal(ml.feynmanTopics.length, 8, 'Expected 8 Feynman topics');
+assert.equal(ml.mnemonicStories.length, 7, 'Expected 7 mnemonic stories');
+assert.equal(ml.blurtingPrompts.length, 8, 'Expected 8 blurting prompts');
+assert.equal(ml.arenaQuestions.length, 24, 'Expected 24 Arena questions');
+for (const q of ml.arenaQuestions) {
+  assert.equal(q.opts.length, 4, `Arena question ${q.id} must have 4 options`);
+  assert.ok(q.ans >= 0 && q.ans <= 3, `Arena question ${q.id} invalid ans`);
+}
+
 console.log('ALL_DATA_CHECKS_PASSED', {
   version: bundle.version,
   subjects: subjects.length,
@@ -88,5 +118,14 @@ console.log('ALL_DATA_CHECKS_PASSED', {
   masterSubjects: Object.keys(bundle.masterLessons.subjects).length,
   tutorExercises: bundle.tutor.exercises.length,
   simulations: bundle.tutor.bacSimulations.length,
-  simulationSubParts: simParts
+  simulationSubParts: simParts,
+  curatedSources: bundle.curatedSources.length,
+  platformCounts: platCounts,
+  memoryPalaces: ml.palaces.length,
+  memoryLoci: totalLoci,
+  srsCards: ml.srsDeck.length,
+  feynmanTopics: ml.feynmanTopics.length,
+  mnemonicStories: ml.mnemonicStories.length,
+  blurtingPrompts: ml.blurtingPrompts.length,
+  arenaQuestions: ml.arenaQuestions.length
 });

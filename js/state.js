@@ -44,7 +44,12 @@ const DEFAULT_STATE = {
   tutorAttempts: {},         // { [exId]: { value, status: 'correct'|'wrong', feedback, timestamp } }
   errorNotebook: [],         // array of exercise IDs the student got wrong and hasn't mastered yet
   simAnswers: {},            // { [simId_partIdx]: { value, ok } }
-  examNotes: {}              // { [examId]: string }
+  examNotes: {},             // { [examId]: string }
+  srsState: {},              // { [cardId]: { reps, interval, ef, due } }
+  palaceMastered: [],        // array of loci IDs
+  customMnemonics: [],       // [{ id, title, code, story }]
+  arenaHighScore: 0,
+  feynmanDone: []
 };
 
 function loadState() {
@@ -60,6 +65,10 @@ function loadState() {
       examNotes: { ...(parsed.examNotes || {}) },
       quizAnswers: { ...(parsed.quizAnswers || {}) },
       flashcardMastery: { ...(parsed.flashcardMastery || {}) },
+      srsState: { ...(parsed.srsState || {}) },
+      palaceMastered: Array.isArray(parsed.palaceMastered) ? parsed.palaceMastered : [],
+      customMnemonics: Array.isArray(parsed.customMnemonics) ? parsed.customMnemonics : [],
+      feynmanDone: Array.isArray(parsed.feynmanDone) ? parsed.feynmanDone : [],
       tutorAttempts: { ...(parsed.tutorAttempts || {}) },
       simAnswers: { ...(parsed.simAnswers || {}) },
       errorNotebook: Array.isArray(parsed.errorNotebook) ? parsed.errorNotebook : []
@@ -151,7 +160,12 @@ export function importBackupJson(jsonText) {
   state = {
     ...structuredClone(DEFAULT_STATE),
     ...incoming,
-    marks: { ...DEFAULT_STATE.marks, ...(incoming.marks || {}) }
+    marks: { ...DEFAULT_STATE.marks, ...(incoming.marks || {}) },
+    srsState: { ...(incoming.srsState || {}) },
+    palaceMastered: Array.isArray(incoming.palaceMastered) ? incoming.palaceMastered : [],
+    customMnemonics: Array.isArray(incoming.customMnemonics) ? incoming.customMnemonics : [],
+    feynmanDone: Array.isArray(incoming.feynmanDone) ? incoming.feynmanDone : [],
+    errorNotebook: Array.isArray(incoming.errorNotebook) ? incoming.errorNotebook : []
   };
   applyTheme();
   saveState();

@@ -385,7 +385,8 @@ export function renderTutor() {
         <div class="card" style="margin-bottom:16px;">
           <h2 style="color:var(--ap-navy);font-weight:900;margin-bottom:6px;">نخبة أساتذة اليوتيوب والمصادر الموثوقة (بكالوريا الجزائر)</h2>
           <p style="font-size:.88rem;color:var(--lp-muted);margin-bottom:10px;">شاهد شرح فكرة محددة واحدة فقط، ثم أغلق الفيديو وحل التمارين مباشرةً هنا لتثبيت الفهم. (القائمة منتقاة من دليل BacZoneDZ والمصادر المعروفة لشعبة تسيير واقتصاد.)</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="btn btn-navy btn-sm" data-nav="memory/sources">🌐 افتح الدليل الشامل (43 مصدراً: مواقع · يوتيوب · تيليغرام · فيسبوك)</button>
             ${VERIFIED_DIRECTORY_LINKS.map(l => `<a class="btn btn-secondary btn-sm" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)} ${ICONS.external}</a>`).join('')}
           </div>
         </div>
