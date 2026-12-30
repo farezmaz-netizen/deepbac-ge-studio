@@ -89,7 +89,8 @@
       ],
       "units": [
         {
-          "title": "المنهجية والمكتسبات القبلية",
+          "term": "تأسيس",
+          "title": "تأسيس | المنهجية والمكتسبات القبلية",
           "lessons": [
             {
               "id": "acc-1",
@@ -106,7 +107,8 @@
           ]
         },
         {
-          "title": "أعمال نهاية السنة – التسويات",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | أعمال نهاية السنة – التسويات (الوحدات 1–6)",
           "lessons": [
             {
               "id": "acc-3",
@@ -151,7 +153,8 @@
           ]
         },
         {
-          "title": "إعداد الكشوف المالية وتحليلها",
+          "term": "الفصل 1–2",
+          "title": "الفصل 1–2 | الكشوف المالية وتحليلها (الوحدات 7–10)",
           "lessons": [
             {
               "id": "acc-11",
@@ -186,7 +189,8 @@
           ]
         },
         {
-          "title": "تمويل واختيار المشاريع الاستثمارية",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | تمويل واختيار المشاريع الاستثمارية (الوحدات 11–13)",
           "lessons": [
             {
               "id": "acc-17",
@@ -216,7 +220,8 @@
           ]
         },
         {
-          "title": "حساب وتحليل التكاليف الكلية",
+          "term": "الفصل 2–3",
+          "title": "الفصل 2–3 | حساب وتحليل التكاليف الكلية (الوحدات 14–15)",
           "lessons": [
             {
               "id": "acc-22",
@@ -241,7 +246,8 @@
           ]
         },
         {
-          "title": "التكاليف الجزئية",
+          "term": "الفصل 3",
+          "title": "الفصل 3 | التكاليف الجزئية (الوحدات 16–17)",
           "lessons": [
             {
               "id": "acc-26",
@@ -266,7 +272,8 @@
           ]
         },
         {
-          "title": "مواضيع بكالوريا نموذجية محلولة",
+          "term": "مراجعة نهائية",
+          "title": "مراجعة نهائية | مواضيع بكالوريا نموذجية محلولة",
           "lessons": [
             {
               "id": "acc-30",
@@ -328,7 +335,8 @@
       ],
       "units": [
         {
-          "title": "المنهجية والمكتسبات القبلية",
+          "term": "تأسيس",
+          "title": "تأسيس | المنهجية والمكتسبات القبلية",
           "lessons": [
             {
               "id": "eco-1",
@@ -345,7 +353,8 @@
           ]
         },
         {
-          "title": "الميكانيزمات الاقتصادية",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | الميكانيزمات الاقتصادية (النقود، السوق، النظام المصرفي)",
           "lessons": [
             {
               "id": "eco-3",
@@ -390,7 +399,8 @@
           ]
         },
         {
-          "title": "المبادلات الدولية",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | المبادلات الدولية (التجارة الخارجية والصرف)",
           "lessons": [
             {
               "id": "eco-11",
@@ -415,7 +425,8 @@
           ]
         },
         {
-          "title": "الاختلالات الاقتصادية",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | الاختلالات الاقتصادية (البطالة والتضخم)",
           "lessons": [
             {
               "id": "eco-15",
@@ -440,7 +451,8 @@
           ]
         },
         {
-          "title": "المناجمنت (علم التسيير)",
+          "term": "الفصل 3",
+          "title": "الفصل 3 | المناجمنت (القيادة، الدافعية، الاتصال، الرقابة، التمويل)",
           "lessons": [
             {
               "id": "eco-19",
@@ -475,7 +487,8 @@
           ]
         },
         {
-          "title": "مواضيع بكالوريا نموذجية محلولة",
+          "term": "مراجعة نهائية",
+          "title": "مراجعة نهائية | مواضيع بكالوريا نموذجية محلولة",
           "lessons": [
             {
               "id": "eco-25",
@@ -515,7 +528,8 @@
       "tagline": "منهاج خاص بشعبة تسيير واقتصاد (×5) — المتتاليات، الدوال، الإحصاء والاحتمالات",
       "units": [
         {
-          "title": "برنامج الرياضيات لشعبة تسيير واقتصاد",
+          "term": "تأسيس",
+          "title": "تأسيس | المكتسبات القبلية لشعبة تسيير واقتصاد",
           "lessons": [
             {
               "id": "math-1",
@@ -523,7 +537,13 @@
               "parts": 10,
               "url": "https://deepbac.com/subject/1/lesson/685",
               "previewKey": "math"
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 1",
+          "title": "الفصل 1 | المحور 1: المتتاليات العددية",
+          "lessons": [
             {
               "id": "math-2",
               "title": "المتتاليات العددية (1): العموميات، الحسابية والهندسية، الاستدلال بالتراجع",
@@ -533,7 +553,13 @@
               "id": "math-3",
               "title": "المتتاليات العددية (2): الرتابة والتقارب والمتتالية u(n+1)=a·u(n)+b",
               "parts": 12
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 1",
+          "title": "الفصل 1 | المحور 2: الاستمرارية، الاشتقاقية والنهايات ودراسة الدوال",
+          "lessons": [
             {
               "id": "math-4",
               "title": "الاشتقاقية والاستمرارية على مجال",
@@ -548,7 +574,13 @@
               "id": "math-6",
               "title": "دراسة الدوال وحلّ المسائل",
               "parts": 12
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 2",
+          "title": "الفصل 2 | المحور 3: الدوال الأصلية، التكامل، اللوغاريتم والأسية",
+          "lessons": [
             {
               "id": "math-7",
               "title": "الدوال الأصلية والحساب التكاملي",
@@ -568,7 +600,13 @@
               "id": "math-10",
               "title": "مسائل الإيداع والتسديد ودراسة دوال لوغاريتمية وأسية",
               "parts": 12
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 3",
+          "title": "الفصل 3 | المحور 4: الإحصاء لمتغيرين والاحتمالات",
+          "lessons": [
             {
               "id": "math-11",
               "title": "الإحصاء: السلاسل الإحصائية لمتغيّرين",
@@ -578,7 +616,13 @@
               "id": "math-12",
               "title": "الاحتمالات",
               "parts": 12
-            },
+            }
+          ]
+        },
+        {
+          "term": "مراجعة نهائية",
+          "title": "مراجعة نهائية | موضوع بكالوريا نموذجي محلول",
+          "lessons": [
             {
               "id": "math-13",
               "title": "موضوع بكالوريا نموذجي محلول (رياضيات تسيير واقتصاد)",
@@ -629,7 +673,8 @@
       ],
       "units": [
         {
-          "title": "المنهجية والمكتسبات القبلية",
+          "term": "تأسيس",
+          "title": "تأسيس | المنهجية والمكتسبات القبلية",
           "lessons": [
             {
               "id": "law-1",
@@ -646,7 +691,8 @@
           ]
         },
         {
-          "title": "العقود والشركات التجارية",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | العقود والشركات التجارية (الوحدات 1–5)",
           "lessons": [
             {
               "id": "law-3",
@@ -681,7 +727,8 @@
           ]
         },
         {
-          "title": "علاقات العمل",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | علاقات العمل الفردية والجماعية (الوحدتان 6–7)",
           "lessons": [
             {
               "id": "law-9",
@@ -711,7 +758,8 @@
           ]
         },
         {
-          "title": "المالية العامة",
+          "term": "الفصل 3",
+          "title": "الفصل 3 | المالية العامة والضرائب (الوحدتان 8–9)",
           "lessons": [
             {
               "id": "law-14",
@@ -736,7 +784,8 @@
           ]
         },
         {
-          "title": "مواضيع بكالوريا نموذجية محلولة",
+          "term": "مراجعة نهائية",
+          "title": "مراجعة نهائية | مواضيع بكالوريا نموذجية محلولة",
           "lessons": [
             {
               "id": "law-18",
@@ -776,7 +825,8 @@
       "tagline": "معامل 4 — الحرب الباردة، الثورة الجزائرية، التقدم والتخلف والقوى الاقتصادية",
       "units": [
         {
-          "title": "التاريخ — الوحدة الأولى: تطور العالم في ظل الثنائية القطبية",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | التاريخ — الوحدة 1: الثنائية القطبية والحرب الباردة",
           "lessons": [
             {
               "id": "his-1",
@@ -807,7 +857,29 @@
           ]
         },
         {
-          "title": "التاريخ — الوحدة الثانية: الجزائر ما بين 1945–1989",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | الجغرافيا — الوحدة 1: واقع الاقتصاد العالمي",
+          "lessons": [
+            {
+              "id": "geo-1",
+              "title": "الوضعية 1: إشكالية التقدم والتخلف",
+              "parts": 7
+            },
+            {
+              "id": "geo-2",
+              "title": "الوضعية 2: المبادلات والتنقلات في العالم",
+              "parts": 6
+            },
+            {
+              "id": "geo-3",
+              "title": "مصطلحات ومفاهيم الوحدة",
+              "parts": 6
+            }
+          ]
+        },
+        {
+          "term": "الفصل 2",
+          "title": "الفصل 2 | التاريخ — الوحدة 2: الجزائر (1945–1989)",
           "lessons": [
             {
               "id": "his-6",
@@ -837,47 +909,8 @@
           ]
         },
         {
-          "title": "التاريخ — الوحدة الثالثة: العالم الثالث",
-          "lessons": [
-            {
-              "id": "his-11",
-              "title": "الوضعية 1: العالم الثالث بين تراجع الاستعمار التقليدي واستمرارية حركات التحرر",
-              "parts": 7
-            },
-            {
-              "id": "his-12",
-              "title": "الوضعية 3: فلسطين من تصفية الاستعمار التقليدي إلى الهيمنة والتواطؤ الدولي",
-              "parts": 8
-            },
-            {
-              "id": "his-13",
-              "title": "مصطلحات وشخصيات وتواريخ الوحدة",
-              "parts": 7
-            }
-          ]
-        },
-        {
-          "title": "الجغرافيا — الوحدة الأولى: واقع الاقتصاد العالمي",
-          "lessons": [
-            {
-              "id": "geo-1",
-              "title": "الوضعية 1: إشكالية التقدم والتخلف",
-              "parts": 7
-            },
-            {
-              "id": "geo-2",
-              "title": "الوضعية 2: المبادلات والتنقلات في العالم",
-              "parts": 6
-            },
-            {
-              "id": "geo-3",
-              "title": "مصطلحات ومفاهيم الوحدة",
-              "parts": 6
-            }
-          ]
-        },
-        {
-          "title": "الجغرافيا — الوحدة الثانية: القوى الاقتصادية الكبرى",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | الجغرافيا — الوحدة 2: القوى الاقتصادية الكبرى",
           "lessons": [
             {
               "id": "geo-4",
@@ -902,7 +935,29 @@
           ]
         },
         {
-          "title": "الجغرافيا — الوحدة الثالثة والخرائط والرسوم البيانية",
+          "term": "الفصل 3",
+          "title": "الفصل 3 | التاريخ — الوحدة 3: العالم الثالث وقضية فلسطين",
+          "lessons": [
+            {
+              "id": "his-11",
+              "title": "الوضعية 1: العالم الثالث بين تراجع الاستعمار التقليدي واستمرارية حركات التحرر",
+              "parts": 7
+            },
+            {
+              "id": "his-12",
+              "title": "الوضعية 2 (تسيير واقتصاد): فلسطين من تصفية الاستعمار التقليدي إلى الهيمنة والتواطؤ الدولي",
+              "parts": 8
+            },
+            {
+              "id": "his-13",
+              "title": "مصطلحات وشخصيات وتواريخ الوحدة",
+              "parts": 7
+            }
+          ]
+        },
+        {
+          "term": "الفصل 3",
+          "title": "الفصل 3 | الجغرافيا — الوحدة 3 + الخرائط والرسوم البيانية",
           "lessons": [
             {
               "id": "geo-8",
@@ -967,7 +1022,8 @@
       "tagline": "معامل 2 — منهجية المقالة، المشكلة والإشكالية، فلسفة العلوم والمذاهب الفلسفية",
       "units": [
         {
-          "title": "المنهجية ــ طرق تحرير المقالة",
+          "term": "تأسيس",
+          "title": "تأسيس | منهجية المقالة الفلسفية (جدل، استقصاء، مقارنة، نص)",
           "lessons": [
             {
               "id": "phi-1",
@@ -978,7 +1034,8 @@
           ]
         },
         {
-          "title": "الإشكالية الأولى ــ في المشكلة والإشكالية",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | الإشكالية 1: في المشكلة والإشكالية",
           "lessons": [
             {
               "id": "phi-2",
@@ -998,7 +1055,8 @@
           ]
         },
         {
-          "title": "الإشكالية الثانية ــ في فلسفة العلوم",
+          "term": "الفصل 1–2",
+          "title": "الفصل 1–2 | الإشكالية 2: فلسفة الرياضيات والعلوم التجريبية",
           "lessons": [
             {
               "id": "phi-5",
@@ -1024,7 +1082,13 @@
               "id": "phi-9",
               "title": "المنهج التجريبي والظاهرة البيولوجية",
               "parts": 8
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 2–3",
+          "title": "الفصل 2–3 | الإشكالية 2 (تابع): العلوم الإنسانية",
+          "lessons": [
             {
               "id": "phi-10",
               "title": "المنهج التجريبي والعلوم الإنسانية",
@@ -1043,7 +1107,8 @@
           ]
         },
         {
-          "title": "الإشكالية الثالثة ــ في المذاهب الفلسفية",
+          "term": "الفصل 3",
+          "title": "الفصل 3 | الإشكالية 3: المذاهب الفلسفية",
           "lessons": [
             {
               "id": "phi-13",
@@ -1083,13 +1148,19 @@
       "tagline": "معامل 2 — فرصة مضمونة لرفع المعدل: العقيدة، القرآن والحديث، الفقه وأصوله",
       "units": [
         {
-          "title": "ميدان العقيدة والفكر",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | الدروس 1–8: العقيدة، وسائل التثبيت، الرسالات، العقل، المقاصد",
           "lessons": [
             {
               "id": "isl-1",
               "title": "العقيدة الإسلامية وأثرها على الفرد والمجتمع",
               "parts": 6,
               "url": "https://deepbac.com/subject/10/lesson/87"
+            },
+            {
+              "id": "isl-7",
+              "title": "وسائل القرآن الكريم في تثبيت العقيدة الإسلامية",
+              "parts": 6
             },
             {
               "id": "isl-2",
@@ -1115,15 +1186,21 @@
               "id": "isl-6",
               "title": "العقل في القرآن الكريم",
               "parts": 6
+            },
+            {
+              "id": "isl-14",
+              "title": "مقاصد الشريعة الإسلامية",
+              "parts": 6
             }
           ]
         },
         {
-          "title": "ميدان القرآن الكريم والحديث الشريف",
+          "term": "الفصل 2",
+          "title": "الفصل 2 | الدروس 9–16: الجريمة، المساواة، الصحة، مصادر التشريع، القيم، الوقف",
           "lessons": [
             {
-              "id": "isl-7",
-              "title": "وسائل القرآن الكريم في تثبيت العقيدة الإسلامية",
+              "id": "isl-15",
+              "title": "منهج الإسلام في محاربة الانحراف والجريمة",
               "parts": 6
             },
             {
@@ -1134,41 +1211,6 @@
             {
               "id": "isl-9",
               "title": "الصحة النفسية والجسمية في القرآن الكريم",
-              "parts": 6
-            },
-            {
-              "id": "isl-10",
-              "title": "القيم في القرآن الكريم",
-              "parts": 6
-            },
-            {
-              "id": "isl-11",
-              "title": "الوقف في الإسلام",
-              "parts": 6
-            },
-            {
-              "id": "isl-12",
-              "title": "الحرية الشخصية ومدى ارتباطها بحقوق الآخرين",
-              "parts": 6
-            },
-            {
-              "id": "isl-13",
-              "title": "خطبة الرسول صلى الله عليه وسلم في حجة الوداع",
-              "parts": 6
-            }
-          ]
-        },
-        {
-          "title": "ميدان الفقه وأصوله",
-          "lessons": [
-            {
-              "id": "isl-14",
-              "title": "مقاصد الشريعة الإسلامية",
-              "parts": 6
-            },
-            {
-              "id": "isl-15",
-              "title": "منهج الإسلام في محاربة الانحراف والجريمة",
               "parts": 6
             },
             {
@@ -1186,6 +1228,22 @@
               "title": "من مصادر التشريع الإسلامي ـ المصلحة المرسلة",
               "parts": 6
             },
+            {
+              "id": "isl-10",
+              "title": "القيم في القرآن الكريم",
+              "parts": 6
+            },
+            {
+              "id": "isl-11",
+              "title": "الوقف في الإسلام",
+              "parts": 6
+            }
+          ]
+        },
+        {
+          "term": "الفصل 3",
+          "title": "الفصل 3 | الدروس 17–24: الميراث، الربا، المعاملات، الحرية، النسب، العلاقات، حجة الوداع",
+          "lessons": [
             {
               "id": "isl-19",
               "title": "من أحكام الأسرة في الإسلام ـ مدخل إلى علم الميراث",
@@ -1207,6 +1265,11 @@
               "parts": 6
             },
             {
+              "id": "isl-12",
+              "title": "الحرية الشخصية ومدى ارتباطها بحقوق الآخرين",
+              "parts": 6
+            },
+            {
               "id": "isl-23",
               "title": "من أحكام الأسرة في الإسلام ـ النسب والتبني والكفالة",
               "parts": 6
@@ -1214,6 +1277,11 @@
             {
               "id": "isl-24",
               "title": "العلاقات الاجتماعية بين المسلمين وغيرهم",
+              "parts": 6
+            },
+            {
+              "id": "isl-13",
+              "title": "خطبة الرسول صلى الله عليه وسلم في حجة الوداع",
               "parts": 6
             }
           ]
@@ -1244,7 +1312,8 @@
       "tagline": "أعلى معامل في اللغات (×3) — الأدب، البلاغة، القواعد، والوضعيات الإدماجية والنقدية",
       "units": [
         {
-          "title": "المنهجية والمكتسبات القبلية",
+          "term": "تأسيس",
+          "title": "تأسيس | المنهجية والمكتسبات القبلية",
           "lessons": [
             {
               "id": "ara-1",
@@ -1260,7 +1329,8 @@
           ]
         },
         {
-          "title": "الوحدات الأدبية (الشعر والنثر)",
+          "term": "الفصل 1",
+          "title": "الفصل 1 | الوحدات 1–4: عصر الضعف، المهجر والإحياء",
           "lessons": [
             {
               "id": "ara-3",
@@ -1281,7 +1351,13 @@
               "id": "ara-6",
               "title": "الوحدة الرابعة: شعر النهضة وموقفه من حضارة الغرب",
               "parts": 11
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 2",
+          "title": "الفصل 2 | الوحدات 5–8: الالتزام، فلسطين، الثورة والشعر الاجتماعي",
+          "lessons": [
             {
               "id": "ara-7",
               "title": "الوحدة الخامسة: الشاعر الملتزم وقضايا التحرر",
@@ -1301,7 +1377,13 @@
               "id": "ara-10",
               "title": "الوحدة الثامنة: الشعر الاجتماعي وقضايا العصر",
               "parts": 10
-            },
+            }
+          ]
+        },
+        {
+          "term": "الفصل 3",
+          "title": "الفصل 3 | الوحدات 9، 11، 12: المقالة والمسرح (الوحدة 10 خاصة بالأدبيين)",
+          "lessons": [
             {
               "id": "ara-11",
               "title": "الوحدة التاسعة: مظاهر ازدهار الحركة الفنية (المقالة نموذجاً)",
@@ -1320,7 +1402,8 @@
           ]
         },
         {
-          "title": "البلاغة",
+          "term": "أدوات اللغة",
+          "title": "أدوات التحليل | البلاغة والصور البيانية (4 دروس)",
           "lessons": [
             {
               "id": "ara-14",
@@ -1345,7 +1428,8 @@
           ]
         },
         {
-          "title": "القواعد والإعراب",
+          "term": "أدوات اللغة",
+          "title": "أدوات التحليل | القواعد والإعراب (8 دروس)",
           "lessons": [
             {
               "id": "ara-18",
@@ -1390,7 +1474,8 @@
           ]
         },
         {
-          "title": "المطالعة والوضعيات",
+          "term": "التطبيق",
+          "title": "التطبيق والتعبير | المطالعة والوضعيات",
           "lessons": [
             {
               "id": "ara-26",
@@ -1435,123 +1520,8 @@
       "tagline": "معامل 2 — Les projets، المنهجية، أدوات اللغة، والمكتسبات القبلية",
       "units": [
         {
-          "title": "Les quatre projets",
-          "lessons": [
-            {
-              "id": "fr-1",
-              "title": "Projet 1 — Le texte historique : définition et caractéristiques",
-              "parts": 9,
-              "url": "https://deepbac.com/subject/8/lesson/22"
-            },
-            {
-              "id": "fr-2",
-              "title": "Projet 1 — Objectivité et subjectivité dans le texte historique",
-              "parts": 10
-            },
-            {
-              "id": "fr-3",
-              "title": "Projet 2 — Le texte argumentatif : thèse, arguments, structure",
-              "parts": 9
-            },
-            {
-              "id": "fr-4",
-              "title": "Projet 2 — Concéder et réfuter : le texte de réfutation",
-              "parts": 7
-            },
-            {
-              "id": "fr-5",
-              "title": "Projet 2 — Analyser un texte argumentatif : méthode appliquée",
-              "parts": 7
-            },
-            {
-              "id": "fr-6",
-              "title": "Projet 3 — Le texte exhortatif : l'appel",
-              "parts": 10
-            }
-          ]
-        },
-        {
-          "title": "Méthodologie de l'épreuve",
-          "lessons": [
-            {
-              "id": "fr-7",
-              "title": "L'épreuve de français au BAC : structure et gestion du temps",
-              "parts": 6
-            },
-            {
-              "id": "fr-8",
-              "title": "La compréhension de l'écrit : répondre aux questions",
-              "parts": 6
-            },
-            {
-              "id": "fr-9",
-              "title": "La question de réflexion et la question de synthèse",
-              "parts": 6
-            },
-            {
-              "id": "fr-10",
-              "title": "Le compte rendu objectif",
-              "parts": 6
-            },
-            {
-              "id": "fr-11",
-              "title": "La production libre : l'essai",
-              "parts": 6
-            },
-            {
-              "id": "fr-12",
-              "title": "Technique d'expression — La synthèse de documents",
-              "parts": 7
-            },
-            {
-              "id": "fr-13",
-              "title": "Technique d'expression — La lettre de motivation",
-              "parts": 7
-            }
-          ]
-        },
-        {
-          "title": "Outils de langue",
-          "lessons": [
-            {
-              "id": "fr-14",
-              "title": "La modalisation",
-              "parts": 6
-            },
-            {
-              "id": "fr-15",
-              "title": "La voix active et la voix passive",
-              "parts": 7
-            },
-            {
-              "id": "fr-16",
-              "title": "Les rapports logiques",
-              "parts": 8
-            },
-            {
-              "id": "fr-17",
-              "title": "La concession",
-              "parts": 6
-            },
-            {
-              "id": "fr-18",
-              "title": "Le discours rapporté",
-              "parts": 7
-            },
-            {
-              "id": "fr-19",
-              "title": "Les figures de style",
-              "parts": 8
-            },
-            {
-              "id": "fr-20",
-              "title": "Les temps verbaux et leurs valeurs",
-              "parts": 6
-            }
-          ]
-        },
-        {
-          "title": "Les acquis préalables",
+          "term": "Bases",
+          "title": "Bases | المراجعة والأساسيات القبلية (ابدأ هنا!)",
           "lessons": [
             {
               "id": "fr-21",
@@ -1604,6 +1574,131 @@
               "parts": 6
             }
           ]
+        },
+        {
+          "term": "Trimestre 1",
+          "title": "Trimestre 1 | Projet 1 : Le texte historique + outils",
+          "lessons": [
+            {
+              "id": "fr-1",
+              "title": "Projet 1 — Le texte historique : définition et caractéristiques",
+              "parts": 9,
+              "url": "https://deepbac.com/subject/8/lesson/22"
+            },
+            {
+              "id": "fr-2",
+              "title": "Projet 1 — Objectivité et subjectivité dans le texte historique",
+              "parts": 10
+            },
+            {
+              "id": "fr-20",
+              "title": "Les temps verbaux et leurs valeurs",
+              "parts": 6
+            },
+            {
+              "id": "fr-15",
+              "title": "La voix active et la voix passive",
+              "parts": 7
+            },
+            {
+              "id": "fr-14",
+              "title": "La modalisation",
+              "parts": 6
+            }
+          ]
+        },
+        {
+          "term": "Trimestre 2",
+          "title": "Trimestre 2 | Projet 2 : Le texte argumentatif + outils",
+          "lessons": [
+            {
+              "id": "fr-3",
+              "title": "Projet 2 — Le texte argumentatif : thèse, arguments, structure",
+              "parts": 9
+            },
+            {
+              "id": "fr-4",
+              "title": "Projet 2 — Concéder et réfuter : le texte de réfutation",
+              "parts": 7
+            },
+            {
+              "id": "fr-5",
+              "title": "Projet 2 — Analyser un texte argumentatif : méthode appliquée",
+              "parts": 7
+            },
+            {
+              "id": "fr-16",
+              "title": "Les rapports logiques",
+              "parts": 8
+            },
+            {
+              "id": "fr-17",
+              "title": "La concession",
+              "parts": 6
+            },
+            {
+              "id": "fr-18",
+              "title": "Le discours rapporté",
+              "parts": 7
+            },
+            {
+              "id": "fr-19",
+              "title": "Les figures de style",
+              "parts": 8
+            }
+          ]
+        },
+        {
+          "term": "Trimestre 3",
+          "title": "Trimestre 3 | Projet 3 : L'appel (texte exhortatif)",
+          "lessons": [
+            {
+              "id": "fr-6",
+              "title": "Projet 3 — Le texte exhortatif : l'appel",
+              "parts": 10
+            }
+          ]
+        },
+        {
+          "term": "BAC",
+          "title": "Préparation BAC | Méthodologie de l'épreuve (14 + 6 pts)",
+          "lessons": [
+            {
+              "id": "fr-7",
+              "title": "L'épreuve de français au BAC : structure et gestion du temps",
+              "parts": 6
+            },
+            {
+              "id": "fr-8",
+              "title": "La compréhension de l'écrit : répondre aux questions",
+              "parts": 6
+            },
+            {
+              "id": "fr-9",
+              "title": "La question de réflexion et la question de synthèse",
+              "parts": 6
+            },
+            {
+              "id": "fr-10",
+              "title": "Le compte rendu objectif",
+              "parts": 6
+            },
+            {
+              "id": "fr-11",
+              "title": "La production libre : l'essai",
+              "parts": 6
+            },
+            {
+              "id": "fr-12",
+              "title": "Technique d'expression — La synthèse de documents",
+              "parts": 7
+            },
+            {
+              "id": "fr-13",
+              "title": "Technique d'expression — La lettre de motivation",
+              "parts": 7
+            }
+          ]
         }
       ],
       "hexColor": "#db2777",
@@ -1631,7 +1726,8 @@
       "tagline": "معامل 2 — Ethics in Business، الإعلانات، القواعد، والكتابة المنهجية",
       "units": [
         {
-          "title": "The Four Units",
+          "term": "Term 1",
+          "title": "Term 1 | Unit 1 : Ethics in Business + Grammar",
           "lessons": [
             {
               "id": "en-1",
@@ -1639,26 +1735,6 @@
               "parts": 10,
               "url": "https://deepbac.com/subject/9/lesson/27"
             },
-            {
-              "id": "en-2",
-              "title": "Unit 2 — Advertising, Consumers and Safety",
-              "parts": 13
-            },
-            {
-              "id": "en-3",
-              "title": "Unit 3 — Astronomy and the Solar System",
-              "parts": 12
-            },
-            {
-              "id": "en-4",
-              "title": "Unit 4 — Feelings and Emotions",
-              "parts": 11
-            }
-          ]
-        },
-        {
-          "title": "Grammar and Text Exploration",
-          "lessons": [
             {
               "id": "en-5",
               "title": "Expressing Condition",
@@ -1670,19 +1746,25 @@
               "parts": 5
             },
             {
-              "id": "en-7",
-              "title": "The Tenses and the Gerund",
-              "parts": 10
+              "id": "en-13",
+              "title": "Word Formation",
+              "parts": 9
+            }
+          ]
+        },
+        {
+          "term": "Term 2",
+          "title": "Term 2 | Unit 2 : Advertising, Consumers & Safety + Grammar",
+          "lessons": [
+            {
+              "id": "en-2",
+              "title": "Unit 2 — Advertising, Consumers and Safety",
+              "parts": 13
             },
             {
               "id": "en-8",
               "title": "Modals",
               "parts": 8
-            },
-            {
-              "id": "en-9",
-              "title": "The Passive Voice",
-              "parts": 5
             },
             {
               "id": "en-10",
@@ -1695,16 +1777,6 @@
               "parts": 5
             },
             {
-              "id": "en-12",
-              "title": "Reported Speech",
-              "parts": 5
-            },
-            {
-              "id": "en-13",
-              "title": "Word Formation",
-              "parts": 9
-            },
-            {
               "id": "en-14",
               "title": "Quantifiers and Articles",
               "parts": 7
@@ -1712,7 +1784,39 @@
           ]
         },
         {
-          "title": "Pronunciation and Writing",
+          "term": "Term 3",
+          "title": "Term 3 | Units 3–4 : Astronomy & Feelings + Grammar",
+          "lessons": [
+            {
+              "id": "en-3",
+              "title": "Unit 3 — Astronomy and the Solar System",
+              "parts": 12
+            },
+            {
+              "id": "en-4",
+              "title": "Unit 4 — Feelings and Emotions",
+              "parts": 11
+            },
+            {
+              "id": "en-7",
+              "title": "The Tenses and the Gerund",
+              "parts": 10
+            },
+            {
+              "id": "en-9",
+              "title": "The Passive Voice",
+              "parts": 5
+            },
+            {
+              "id": "en-12",
+              "title": "Reported Speech",
+              "parts": 5
+            }
+          ]
+        },
+        {
+          "term": "BAC",
+          "title": "Exam Skills | Pronunciation & Written Expression",
           "lessons": [
             {
               "id": "en-15",

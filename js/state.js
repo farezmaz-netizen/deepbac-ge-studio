@@ -49,7 +49,8 @@ const DEFAULT_STATE = {
   palaceMastered: [],        // array of loci IDs
   customMnemonics: [],       // [{ id, title, code, story }]
   arenaHighScore: 0,
-  feynmanDone: []
+  feynmanDone: [],
+  quickChecksDone: []
 };
 
 function loadState() {
@@ -69,6 +70,7 @@ function loadState() {
       palaceMastered: Array.isArray(parsed.palaceMastered) ? parsed.palaceMastered : [],
       customMnemonics: Array.isArray(parsed.customMnemonics) ? parsed.customMnemonics : [],
       feynmanDone: Array.isArray(parsed.feynmanDone) ? parsed.feynmanDone : [],
+      quickChecksDone: Array.isArray(parsed.quickChecksDone) ? parsed.quickChecksDone : [],
       tutorAttempts: { ...(parsed.tutorAttempts || {}) },
       simAnswers: { ...(parsed.simAnswers || {}) },
       errorNotebook: Array.isArray(parsed.errorNotebook) ? parsed.errorNotebook : []
@@ -165,6 +167,7 @@ export function importBackupJson(jsonText) {
     palaceMastered: Array.isArray(incoming.palaceMastered) ? incoming.palaceMastered : [],
     customMnemonics: Array.isArray(incoming.customMnemonics) ? incoming.customMnemonics : [],
     feynmanDone: Array.isArray(incoming.feynmanDone) ? incoming.feynmanDone : [],
+    quickChecksDone: Array.isArray(incoming.quickChecksDone) ? incoming.quickChecksDone : [],
     errorNotebook: Array.isArray(incoming.errorNotebook) ? incoming.errorNotebook : []
   };
   applyTheme();

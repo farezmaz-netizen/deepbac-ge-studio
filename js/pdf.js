@@ -27,12 +27,21 @@ function docHeader(title, metaItems = []) {
 }
 
 export function buildLessonDoc(subject, lesson, parts, note = '') {
+  const isLtr = subject.key === 'french' || subject.key === 'english';
+  const dirAttr = isLtr ? ' dir="ltr" style="direction:ltr;text-align:left;"' : '';
   const partsHtml = parts.map((p, idx) => {
     let inner = '';
-    if (p.kind === 'overview') {
+    if (p.kind === 'hook') {
       inner = `
+        ${p.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم في 10 ثوانٍ:</strong> ${escapeHtml(p.hook)}</div>` : ''}
+        ${p.why ? `<p><strong>🎯 الأهمية في البكالوريا:</strong> ${escapeHtml(p.why)}</p>` : ''}
         <p>${escapeHtml(p.text)}</p>
-        ${p.bullets?.length ? `<ul>${p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+      `;
+    } else if (p.kind === 'steps' || p.kind === 'overview') {
+      inner = `
+        ${p.text ? `<p>${escapeHtml(p.text)}</p>` : ''}
+        ${p.bullets?.length ? `<ol>${p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ol>` : ''}
+        ${p.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${escapeHtml(p.mistake)}</div>` : ''}
       `;
     } else if (p.kind === 'table') {
       inner = renderTable(p.headers, p.rows);
@@ -41,8 +50,10 @@ export function buildLessonDoc(subject, lesson, parts, note = '') {
         ${p.example ? `<div class="doc-box doc-box-info"><strong>✍️ مثال تطبيقي:</strong> ${escapeHtml(p.example)}</div>` : ''}
         ${p.trick ? `<div class="doc-box doc-box-tip"><strong>💡 حيلة البكالوريا (20/20):</strong> ${escapeHtml(p.trick)}</div>` : ''}
       `;
+    } else if (p.kind === 'quickCheck') {
+      inner = `<div class="doc-box"><strong>⚡ اختبر نفسك:</strong> ${escapeHtml(p.q)}<br/><span class="doc-ok"><strong>الجواب:</strong> ${escapeHtml(p.a)}</span></div>`;
     }
-    return `<section class="doc-sec"><h3>${idx + 1}. ${escapeHtml(p.label)}</h3>${inner}</section>`;
+    return `<section class="doc-sec"${dirAttr}><h3>${idx + 1}. ${escapeHtml(p.label)}</h3>${inner}</section>`;
   }).join('');
 
   return `
@@ -56,15 +67,19 @@ export function buildLessonDoc(subject, lesson, parts, note = '') {
 }
 
 export function buildSubjectBookletDoc(subject, fullLessonsMap, master) {
+  const isLtr = subject.key === 'french' || subject.key === 'english';
+  const dirAttr = isLtr ? ' dir="ltr" style="direction:ltr;text-align:left;"' : '';
   const flatLessons = subject.units.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title })));
   const body = flatLessons.map((l, idx) => {
     const d = fullLessonsMap[l.id];
     if (!d) return '';
     return `
-      <section class="doc-sec doc-lesson-block">
-        <h3>الدرس ${idx + 1}: ${escapeHtml(l.title)} <small>(${escapeHtml(l.unitTitle)})</small></h3>
+      <section class="doc-sec doc-lesson-block"${dirAttr}>
+        <h3>${idx + 1}. ${escapeHtml(l.title)} <small>(${escapeHtml(l.unitTitle)})</small></h3>
+        ${d.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم السريع:</strong> ${escapeHtml(d.hook)}</div>` : ''}
         <p>${escapeHtml(d.overview || '')}</p>
-        ${d.keyPoints?.length ? `<ul>${d.keyPoints.map(k => `<li>${escapeHtml(k)}</li>`).join('')}</ul>` : ''}
+        ${d.keyPoints?.length ? `<ol>${d.keyPoints.map(k => `<li>${escapeHtml(k)}</li>`).join('')}</ol>` : ''}
+        ${d.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${escapeHtml(d.mistake)}</div>` : ''}
         ${d.table ? renderTable(d.table.headers, d.table.rows) : ''}
         ${d.example ? `<div class="doc-box doc-box-info"><strong>مثال:</strong> ${escapeHtml(d.example)}</div>` : ''}
         ${d.trick ? `<div class="doc-box doc-box-tip"><strong>حيلة 20/20:</strong> ${escapeHtml(d.trick)}</div>` : ''}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v13';
+const CACHE_NAME = 'bac-ge-studio-v14';
 const ASSETS = [
   './',
   './index.html',
@@ -31,6 +31,10 @@ const ASSETS = [
   './js/data/lessons/law.js',
   './js/data/lessons/humanities.js',
   './js/data/lessons/languages.js',
+  './js/data/lessons/enrich-acc-eco.js',
+  './js/data/lessons/enrich-math-law.js',
+  './js/data/lessons/enrich-humanities.js',
+  './js/data/lessons/enrich-languages.js',
   './js/views/dashboard.js',
   './js/views/subjects.js',
   './js/views/exercises.js',

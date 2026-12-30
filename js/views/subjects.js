@@ -1,6 +1,6 @@
 /* =====================================================================
-   الدروس + قارئ الدرس التفاعلي الكامل (228 / 228 درساً مشروحاً بدون أي فراغات!)
-   مطابق لهوية deepbac.com مع نقاط أجزاء تفاعلية ووضع «الدرس الكامل»
+   الدروس + قارئ الدرس التفاعلي الممتع (228 / 228 درساً مرتّباً وفق التدرج السنوي!)
+   خريطة الفصول الثلاثة + قصة خيالية في 10 ثوانٍ + خطوات واضحة + تحذير الفخ + تحدٍ فوري
    ===================================================================== */
 
 import { SUBJECTS } from '../data/curriculum.js';
@@ -24,8 +24,10 @@ const BOOK_ICONS = {
 let catFilter = 'all';
 let activeLessonId = null;
 let activePartIdx = 0;
-let showAllParts = true; // default full-lesson view so student immediately sees ALL rich content!
+let showAllParts = true;
 let sideSearch = '';
+let termFilter = 'all';
+let qcRevealed = new Set(); // revealed quickCheck lesson IDs
 
 export function renderSubjectsList() {
   const sections = [
@@ -49,11 +51,11 @@ export function renderSubjectsList() {
   return `
     <div class="db-container">
       <div class="vl-intro">
-        <h1>دروس البكالوريا</h1>
-        <p>جميع دروس شعبة تسيير واقتصاد (228 درساً كاملاً) مشروحة بالخلاصات، الجداول، القيود المحاسبية، الأمثلة المحلولة، وحيل البكالوريا 20/20.</p>
+        <h1>دروس البكالوريا — مرتّبة حسب المنهاج الرسمي</h1>
+        <p>جميع دروس شعبة تسيير واقتصاد (228 درساً) مرتّبة وفق <strong>التدرج السنوي الجزائري (الفصل 1 ← 2 ← 3)</strong>، وبأسلوب قصصي ممتع وواضح: تشبيه خيالي في 10 ثوانٍ، قواعد خطوة بخطوة، فخاخ شائعة، مثال السبورة، واختبار فهم خاطف!</p>
         <div class="vl-switch-wrap">
           <div class="vl-switch" role="radiogroup" aria-label="تصفية الشعبة والتصنيف">
-            <span class="vl-switch-tag">⇄ الشعبة</span>
+            <span class="vl-switch-tag">⇄ التصنيف</span>
             <button class="vl-switch-btn ${catFilter === 'all' ? 'is-on' : ''}" data-cat-filter="all">تسيير واقتصاد (10)</button>
             <button class="vl-switch-btn ${catFilter === 'core' ? 'is-on' : ''}" data-cat-filter="core">الأساسية (×18)</button>
             <button class="vl-switch-btn ${catFilter === 'languages' ? 'is-on' : ''}" data-cat-filter="languages">اللغات (×7)</button>
@@ -86,7 +88,7 @@ export function renderSubjectsList() {
                       <div class="pe-book-icon" aria-hidden="true">${BOOK_ICONS[s.key]}</div>
                     </div>
                     <div class="pe-book-bottom">
-                      <span class="pe-book-year">${ls.length} درس مشروح · ${done} مكتمل</span>
+                      <span class="pe-book-year">${s.units.length} محاور/فصول · ${ls.length} درساً (${done} مكتمل)</span>
                       <span class="pe-book-coef">معامل ${s.coefficient}</span>
                     </div>
                   </button>
@@ -110,24 +112,57 @@ export function bindSubjectsList(root, { rerender }) {
 }
 
 function renderPartContent(part) {
-  if (part.kind === 'overview') {
+  const dirAttr = part.isLtr ? ' dir="ltr" class="lesson-ltr"' : '';
+
+  if (part.kind === 'hook') {
     return `
-      <div style="margin-bottom:16px;">
-        <p style="font-size:1.02rem;color:#1f2937;line-height:1.95;margin-bottom:14px;">${escapeHtml(part.text)}</p>
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:12px;">
+        ${part.hook ? `
+          <div class="lesson-story-card">
+            <strong>${part.isLtr ? '🎬 Picture it in 10 seconds:' : '🎬 تخيّل الفكرة في 10 ثوانٍ:'}</strong>
+            <p>${escapeHtml(part.hook)}</p>
+          </div>
+        ` : ''}
+        ${part.why ? `
+          <div class="lesson-why-strip">
+            <span>${part.isLtr ? '🎯 Why it matters at BAC:' : '🎯 لماذا يهمّك هذا الدرس في البكالوريا؟'}</span>
+            <strong>${escapeHtml(part.why)}</strong>
+          </div>
+        ` : ''}
+        <div class="lesson-summary-box">
+          <strong>${part.isLtr ? '📌 In simple words:' : '📌 الخلاصة الصافية ببساطة:'}</strong>
+          <p>${escapeHtml(part.text)}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  if (part.kind === 'steps') {
+    return `
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:12px;">
         ${part.bullets?.length ? `
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;">
-            <strong style="display:block;color:#0b3c5d;font-size:.92rem;margin-bottom:8px;">النقاط الأساسية الواجب إتقانها:</strong>
-            <ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px;font-size:.94rem;line-height:1.8;color:#1e293b;">
-              ${part.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-            </ul>
+          <div class="lesson-step-list">
+            ${part.bullets.map((b, i) => `
+              <div class="lesson-step-item">
+                <span class="lesson-step-num tabular">${i + 1}</span>
+                <p>${escapeHtml(b)}</p>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${part.mistake ? `
+          <div class="lesson-mistake-card">
+            <strong>${part.isLtr ? '⚠️ #1 Common Trap (Avoid it!):' : '⚠️ انتبه! أشهر فخ يقع فيه التلاميذ:'}</strong>
+            <p>${escapeHtml(part.mistake)}</p>
           </div>
         ` : ''}
       </div>
     `;
   }
+
   if (part.kind === 'table') {
     return `
-      <div class="table-wrap" style="margin-bottom:16px;">
+      <div${dirAttr} class="table-wrap">
         <table>
           <thead><tr>${part.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
           <tbody>${part.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -135,33 +170,63 @@ function renderPartContent(part) {
       </div>
     `;
   }
+
   if (part.kind === 'example') {
     return `
-      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:12px;">
         ${part.example ? `
-          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px;padding:16px 18px;">
-            <strong style="display:block;color:#0369a1;font-size:.9rem;margin-bottom:6px;">✍️ مثال تطبيقي وتوضيحي</strong>
-            <p style="font-size:.95rem;line-height:1.85;color:#0f172a;">${escapeHtml(part.example)}</p>
+          <div class="lesson-board-card">
+            <strong>${part.isLtr ? '✍️ Blackboard Example:' : '✍️ مثال محلول على السبورة:'}</strong>
+            <p>${escapeHtml(part.example)}</p>
           </div>
         ` : ''}
         ${part.trick ? `
-          <div style="background:#ecfdf5;border:1.5px dashed #0d9488;border-radius:16px;padding:14px 18px;">
-            <strong style="display:block;color:#065f46;font-size:.88rem;margin-bottom:4px;">💡 حيلة البكالوريا الذهبية (20/20)</strong>
-            <p style="font-size:.92rem;line-height:1.75;color:#064e3b;">${escapeHtml(part.trick)}</p>
+          <div class="lesson-trick-card">
+            <strong>${part.isLtr ? '💡 Golden 20/20 Tip:' : '💡 حيلة البكالوريا الذهبية (20/20):'}</strong>
+            <p>${escapeHtml(part.trick)}</p>
           </div>
         ` : ''}
       </div>
     `;
   }
+
+  if (part.kind === 'quickCheck') {
+    const isOpen = qcRevealed.has(part.lessonId);
+    const isRewarded = state.quickChecksDone?.includes(part.lessonId);
+    return `
+      <div${dirAttr} class="lesson-qc-card">
+        <div class="lesson-qc-head">
+          <span class="badge badge-cyan">${part.isLtr ? '⚡ Instant Active Recall' : '⚡ استذكار نشط سريع'}</span>
+          ${isRewarded ? `<span class="badge badge-green">✓ +5 XP</span>` : ''}
+        </div>
+        <p class="lesson-qc-q">${escapeHtml(part.q)}</p>
+        ${isOpen ? `
+          <div class="lesson-qc-a">
+            <strong>${part.isLtr ? '✅ Answer:' : '✅ الإجابة النموذجية:'}</strong>
+            <p>${escapeHtml(part.a)}</p>
+          </div>
+        ` : `
+          <button class="btn btn-amber btn-sm" data-qc-reveal="${part.lessonId}">
+            ${part.isLtr ? 'Reveal Answer (+5 XP)' : 'فكّرتُ! اكشف الإجابة (+5 XP)'}
+          </button>
+        `}
+      </div>
+    `;
+  }
+
   return '';
 }
 
 export function renderSubjectDetail(subjectKey) {
   const s = SUBJECTS.find(x => x.key === subjectKey) || SUBJECTS[0];
+  if (state.lastSubjectKey !== s.key) {
+    termFilter = 'all';
+    sideSearch = '';
+  }
   state.lastSubjectKey = s.key;
   saveState();
 
-  const flatLessons = s.units.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title })));
+  const flatLessons = s.units.flatMap(u => u.lessons.map(l => ({ ...l, unitTitle: u.title, term: u.term || '' })));
   if (!activeLessonId || !flatLessons.some(l => l.id === activeLessonId)) {
     activeLessonId = flatLessons[0].id;
     activePartIdx = 0;
@@ -173,44 +238,74 @@ export function renderSubjectDetail(subjectKey) {
   const parts = getLessonParts(currentLesson.id, currentLesson.title);
   if (activePartIdx >= parts.length) activePartIdx = 0;
 
+  const uniqueTerms = [...new Set(s.units.map(u => u.term).filter(Boolean))];
   const q = sideSearch.trim().toLowerCase();
-  const visibleSidebarLessons = q
-    ? flatLessons.filter(l => l.title.toLowerCase().includes(q) || l.unitTitle.toLowerCase().includes(q))
-    : flatLessons;
+  const visibleUnits = s.units
+    .filter(u => termFilter === 'all' || u.term === termFilter)
+    .map(u => ({
+      ...u,
+      lessons: q
+        ? u.lessons.filter(l => l.title.toLowerCase().includes(q) || u.title.toLowerCase().includes(q))
+        : u.lessons
+    }))
+    .filter(u => u.lessons.length > 0);
+
   const noteVal = state.lessonNotes[currentLesson.id] || '';
   const master = MASTER_LESSONS[s.key];
+  const isLtrSubj = s.key === 'french' || s.key === 'english';
 
   return `
     <div class="db-split-shell">
-      <!-- Right-side دليل الدروس sidebar -->
-      <aside class="db-context-sidebar" aria-label="دليل الدروس">
-        <div style="font-weight:900;color:var(--ap-navy);text-align:center;font-size:.98rem;">دليل الدروس</div>
+      <!-- Right-side دليل الدروس sidebar — NOW grouped cleanly by official Algerian trimester & unit! -->
+      <aside class="db-context-sidebar" aria-label="دليل الدروس وفق التدرج السنوي">
+        <div style="font-weight:900;color:var(--ap-navy);text-align:center;font-size:.98rem;">خريطة المنهاج الرسمي</div>
         <div class="guide-head-card">
           <strong>${escapeHtml(s.shortName)}</strong>
-          <span>${flatLessons.length} درساً كاملاً ومشروحاً</span>
+          <span>${s.units.length} محاور/فصول · ${flatLessons.length} درساً مرتّباً</span>
         </div>
         <button class="btn btn-amber btn-sm" id="subject-export-pdf" style="width:100%;">${ICONS.download} كتيّب المادة PDF (${flatLessons.length} درساً)</button>
         <div class="search-wrap">
           ${ICONS.search}
           <input id="reader-side-search" class="input" type="search" value="${escapeHtml(sideSearch)}" placeholder="ابحث داخل الدروس..." />
         </div>
+
+        ${uniqueTerms.length > 1 ? `
+          <div class="term-filter-row">
+            <button class="term-pill ${termFilter === 'all' ? 'is-active' : ''}" data-term-filter="all">الكل</button>
+            ${uniqueTerms.map(t => `<button class="term-pill ${termFilter === t ? 'is-active' : ''}" data-term-filter="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('')}
+          </div>
+        ` : ''}
+
         <div style="display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--ap-muted);padding-inline:4px;">
-          <span>مسار المادة</span>
+          <span>تقدّمك في المادة</span>
           <span class="badge badge-cyan ltr-num">${totalDone} / ${flatLessons.length}</span>
         </div>
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          ${visibleSidebarLessons.map(l => {
-            const num = flatLessons.findIndex(x => x.id === l.id) + 1;
-            const act = l.id === currentLesson.id;
-            const dn = state.completedLessons.includes(l.id);
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${visibleUnits.map(u => {
+            const unitDone = u.lessons.filter(l => state.completedLessons.includes(l.id)).length;
             return `
-              <button class="subject-sidebar-lesson ${act ? 'is-active' : ''} ${dn ? 'is-done' : ''}" data-pick-lesson="${l.id}">
-                <span class="lesson-idx-badge tabular">${dn ? '✓' : num}</span>
-                <span style="flex:1;min-width:0;">
-                  <strong style="display:block;font-size:.82rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(l.title)}</strong>
-                  <span style="font-size:.72rem;color:${act ? '#0f766e' : 'var(--lp-muted)'};">${dn ? 'مكتمل ✓' : 'درس مشروح بالكامل'}</span>
-                </span>
-              </button>
+              <div class="unit-acc-group">
+                <div class="unit-acc-head">
+                  <span class="unit-acc-title">${escapeHtml(u.title)}</span>
+                  <span class="unit-acc-count ltr-num">${unitDone}/${u.lessons.length}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;padding-top:6px;">
+                  ${u.lessons.map(l => {
+                    const num = flatLessons.findIndex(x => x.id === l.id) + 1;
+                    const act = l.id === currentLesson.id;
+                    const dn = state.completedLessons.includes(l.id);
+                    return `
+                      <button class="subject-sidebar-lesson ${act ? 'is-active' : ''} ${dn ? 'is-done' : ''}" data-pick-lesson="${l.id}">
+                        <span class="lesson-idx-badge tabular">${dn ? '✓' : num}</span>
+                        <span style="flex:1;min-width:0;">
+                          <strong ${isLtrSubj ? 'dir="ltr" style="display:block;font-size:.8rem;line-height:1.35;text-align:left;"' : 'style="display:block;font-size:.81rem;line-height:1.38;"'}>${escapeHtml(l.title)}</strong>
+                        </span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
             `;
           }).join('')}
         </div>
@@ -220,56 +315,64 @@ export function renderSubjectDetail(subjectKey) {
       <div class="db-split-main">
         <section class="subject-reader-overview">
           <div class="reader-pill-row">
-            <button class="reader-pill-amber" data-nav="subjects">← العودة إلى الدروس</button>
-            <span class="reader-pill-glass">${parts.length} محاور تفاعلية</span>
+            <button class="reader-pill-amber" data-nav="subjects">← العودة إلى المواد</button>
+            ${currentLesson.term ? `<span class="reader-pill-glass">📅 ${escapeHtml(currentLesson.term)}</span>` : ''}
+            <span class="reader-pill-glass">الدرس ${activeIdx + 1} من ${flatLessons.length}</span>
             <span class="reader-pill-glass">معامل ${s.coefficient}</span>
-            <span class="reader-pill-glass">${escapeHtml(currentLesson.unitTitle)}</span>
           </div>
-          <h1>${escapeHtml(currentLesson.title)}</h1>
-          <p>${escapeHtml(s.tagline)}</p>
+          <h1 ${isLtrSubj ? 'dir="ltr" style="text-align:left;"' : ''}>${escapeHtml(currentLesson.title)}</h1>
+          <p>${escapeHtml(currentLesson.unitTitle)}</p>
         </section>
 
-        <!-- Interactive Dot Stepper + Full/Step Toggle -->
+        <!-- Interactive Stepper + Full/Step Toggle -->
         <div class="subject-reader-stepper-wrap" style="gap:10px;flex-wrap:wrap;">
-          <div class="subject-reader-stepper" aria-label="أجزاء الدرس">
+          <div class="subject-reader-stepper" aria-label="خطوات الدرس">
             ${parts.map((p, idx) => `
               <button class="step-dot ${!showAllParts && idx === activePartIdx ? 'is-active' : ''} ${idx < activePartIdx || showAllParts ? 'is-done' : ''}" data-pick-part="${idx}" title="${escapeHtml(p.label)}" aria-label="${escapeHtml(p.label)}"></button>
             `).join('')}
           </div>
-          <button class="btn btn-secondary btn-sm" id="toggle-all-parts">${showAllParts ? 'وضع الخطوة تلو الأخرى' : 'عرض الدرس كاملاً'}</button>
+          <button class="btn btn-secondary btn-sm" id="toggle-all-parts">${showAllParts ? 'وضع خطوة بخطوة (تركيز)' : 'عرض الدرس كاملاً'}</button>
         </div>
 
         <article class="subject-reader-card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
             <div>
-              <div class="subject-reader-part-badge">${showAllParts ? `الدرس الكامل (${parts.length} أجزاء)` : `الجزء ${activePartIdx + 1} من ${parts.length} · ${escapeHtml(parts[activePartIdx]?.label || '')}`}</div>
-              <h2 style="font-size:1.36rem;font-weight:900;color:var(--ap-ink);">${escapeHtml(currentLesson.title)}</h2>
+              <div class="subject-reader-part-badge">${showAllParts ? `رحلة الفهم الممتع (${parts.length} محطات)` : `المحطة ${activePartIdx + 1} من ${parts.length} · ${escapeHtml(parts[activePartIdx]?.label || '')}`}</div>
+              <h2 ${isLtrSubj ? 'dir="ltr" style="font-size:1.32rem;font-weight:900;color:var(--ap-ink);text-align:left;"' : 'style="font-size:1.32rem;font-weight:900;color:var(--ap-ink);"'}>${escapeHtml(currentLesson.title)}</h2>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'تعليم الدرس كمكتمل (+10 XP)'}</button>
+              <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'فهمت الدرس! (+10 XP)'}</button>
               <button class="btn btn-amber btn-sm" data-nav="tutor/practice/${s.key}">تمارين ${escapeHtml(s.shortName)}</button>
             </div>
           </div>
 
           ${showAllParts
             ? parts.map((p, idx) => `
-                <div style="margin-bottom:18px;${idx > 0 ? 'padding-top:16px;border-top:1px solid var(--ap-line);' : ''}">
-                  <h3 style="font-size:1.02rem;font-weight:900;color:#0f766e;margin-bottom:10px;">${idx + 1}. ${escapeHtml(p.label)}</h3>
+                <div class="lesson-part-section">
+                  <h3 class="lesson-part-heading">${escapeHtml(p.label)}</h3>
                   ${renderPartContent(p)}
                 </div>
               `).join('')
             : `
-                ${renderPartContent(parts[activePartIdx])}
+                <div class="lesson-part-section">
+                  <h3 class="lesson-part-heading">${escapeHtml(parts[activePartIdx]?.label || '')}</h3>
+                  ${renderPartContent(parts[activePartIdx])}
+                </div>
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:16px;">
-                  <button class="btn btn-secondary btn-sm" id="part-prev" ${activePartIdx === 0 ? 'disabled' : ''}>الجزء السابق</button>
-                  <button class="btn btn-primary btn-sm" id="part-next" ${activePartIdx >= parts.length - 1 ? 'disabled' : ''}>الجزء التالي</button>
+                  <button class="btn btn-secondary btn-sm" id="part-prev" ${activePartIdx === 0 ? 'disabled' : ''}>← المحطة السابقة</button>
+                  <button class="btn btn-primary btn-sm" id="part-next" ${activePartIdx >= parts.length - 1 ? 'disabled' : ''}>المحطة التالية →</button>
                 </div>
               `
           }
 
-          <div style="border-top:1px solid var(--ap-line);padding-top:16px;">
+          <div class="lesson-bridge-strip">
+            <span>🧠 <strong>ثبّت هذا الدرس للأبد:</strong> جرّب قصور الذاكرة البصرية وبطاقات التكرار المتباعد SM-2!</span>
+            <button class="btn btn-navy btn-sm" data-nav="memory">افتح مختبر الذاكرة واللعب</button>
+          </div>
+
+          <div style="border-top:1px solid var(--ap-line);padding-top:16px;margin-top:14px;">
             <label for="reader-note-box" style="display:block;font-size:.88rem;font-weight:800;color:var(--ap-navy);margin-bottom:8px;">ملاحظاتك الخاصة على هذا الدرس (محفوظة محلياً):</label>
-            <textarea id="reader-note-box" class="textarea" rows="3" placeholder="دوّن أي ملاحظة إضافية أو نقطة تريد التركيز عليها قبل الامتحان...">${escapeHtml(noteVal)}</textarea>
+            <textarea id="reader-note-box" class="textarea" rows="3" placeholder="دوّن ملاحظة أو فكرة أعجبتك لتعود إليها ليلة البكالوريا...">${escapeHtml(noteVal)}</textarea>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-secondary btn-sm" id="reader-prev" ${activeIdx === 0 ? 'disabled' : ''}>الدرس السابق</button>
@@ -314,6 +417,13 @@ export function renderSubjectDetail(subjectKey) {
 }
 
 export function bindSubjectDetail(root, { rerender, toast, openModal }) {
+  root.querySelectorAll('[data-term-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      termFilter = btn.getAttribute('data-term-filter');
+      rerender();
+    });
+  });
+
   root.querySelectorAll('[data-pick-lesson]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeLessonId = btn.getAttribute('data-pick-lesson');
@@ -327,6 +437,20 @@ export function bindSubjectDetail(root, { rerender, toast, openModal }) {
     btn.addEventListener('click', () => {
       showAllParts = false;
       activePartIdx = Number(btn.getAttribute('data-pick-part'));
+      rerender();
+    });
+  });
+
+  root.querySelectorAll('[data-qc-reveal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-qc-reveal');
+      qcRevealed.add(id);
+      if (!state.quickChecksDone.includes(id)) {
+        state.quickChecksDone.push(id);
+        state.xp += 5;
+        saveState();
+        toast('رائع! اختبرت فهمك بنفسك (+5 XP) ⚡');
+      }
       rerender();
     });
   });
@@ -356,7 +480,7 @@ export function bindSubjectDetail(root, { rerender, toast, openModal }) {
 
   root.querySelector('#reader-toggle-done')?.addEventListener('click', () => {
     const done = toggleLesson(activeLessonId);
-    toast(done ? 'ممتاز! تم تعليم الدرس كمكتمل (+10 XP)' : 'تم إلغاء التعليم');
+    toast(done ? 'ممتاز! فهمت الدرس وأُنجز (+10 XP) 🎉' : 'تم إلغاء التعليم');
     rerender();
   });
 

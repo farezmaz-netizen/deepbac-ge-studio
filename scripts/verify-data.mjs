@@ -39,8 +39,13 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v7.0 assertions: full 228/228 lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
-assert.equal(bundle.version, '7.0', 'Expected bundle version 7.0');
+// v8.0 assertions: official curriculum order + 228/228 enriched story lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
+assert.equal(bundle.version, '8.0', 'Expected bundle version 8.0');
+for (const s of subjects) {
+  for (const u of s.units) {
+    assert.ok(u.term && u.term.length > 0, `Missing term label on unit ${u.title} in ${s.key}`);
+  }
+}
 const fullLessons = bundle.fullLessons;
 assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
 const fullIds = Object.keys(fullLessons);
@@ -51,6 +56,10 @@ for (const id of lessonIds) {
   assert.ok(d.overview && d.overview.length >= 20, `Empty/short overview for ${id}`);
   assert.ok(Array.isArray(d.keyPoints) && d.keyPoints.length > 0, `Missing keyPoints for ${id}`);
   assert.ok(d.trick && d.trick.length >= 10, `Missing trick for ${id}`);
+  assert.ok(d.hook && d.hook.length >= 20, `Missing/short story hook for ${id}`);
+  assert.ok(d.why && d.why.length >= 10, `Missing/short why for ${id}`);
+  assert.ok(d.mistake && d.mistake.length >= 10, `Missing/short mistake for ${id}`);
+  assert.ok(d.quickCheck && d.quickCheck.q && d.quickCheck.a, `Missing quickCheck for ${id}`);
   const raw = JSON.stringify(d);
   assert.ok(!raw.includes('تتطلب حساباً') && !raw.includes('هيكل فقط'), `Placeholder found in ${id}`);
 }
