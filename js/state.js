@@ -50,7 +50,10 @@ const DEFAULT_STATE = {
   customMnemonics: [],       // [{ id, title, code, story }]
   arenaHighScore: 0,
   feynmanDone: [],
-  quickChecksDone: []
+  quickChecksDone: [],
+  assistantHistory: [],      // [{ id, role: 'user'|'bot', text, meta?, ts }]
+  smartReviewHistory: {},    // { [lessonId]: { bestScore, lastScore, attempts, lastAt } }
+  lessonQuizDone: {}         // { [exerciseId]: { ok, ts } }
 };
 
 function loadState() {
@@ -71,6 +74,9 @@ function loadState() {
       customMnemonics: Array.isArray(parsed.customMnemonics) ? parsed.customMnemonics : [],
       feynmanDone: Array.isArray(parsed.feynmanDone) ? parsed.feynmanDone : [],
       quickChecksDone: Array.isArray(parsed.quickChecksDone) ? parsed.quickChecksDone : [],
+      assistantHistory: Array.isArray(parsed.assistantHistory) ? parsed.assistantHistory.slice(-40) : [],
+      smartReviewHistory: { ...(parsed.smartReviewHistory || {}) },
+      lessonQuizDone: { ...(parsed.lessonQuizDone || {}) },
       tutorAttempts: { ...(parsed.tutorAttempts || {}) },
       simAnswers: { ...(parsed.simAnswers || {}) },
       errorNotebook: Array.isArray(parsed.errorNotebook) ? parsed.errorNotebook : []
@@ -168,6 +174,9 @@ export function importBackupJson(jsonText) {
     customMnemonics: Array.isArray(incoming.customMnemonics) ? incoming.customMnemonics : [],
     feynmanDone: Array.isArray(incoming.feynmanDone) ? incoming.feynmanDone : [],
     quickChecksDone: Array.isArray(incoming.quickChecksDone) ? incoming.quickChecksDone : [],
+    assistantHistory: Array.isArray(incoming.assistantHistory) ? incoming.assistantHistory.slice(-40) : [],
+    smartReviewHistory: { ...(incoming.smartReviewHistory || {}) },
+    lessonQuizDone: { ...(incoming.lessonQuizDone || {}) },
     errorNotebook: Array.isArray(incoming.errorNotebook) ? incoming.errorNotebook : []
   };
   applyTheme();

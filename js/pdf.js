@@ -82,6 +82,8 @@ export function buildLessonDoc(subject, lesson, parts, note = '') {
           <br/><span class="doc-ok"><strong>الحل:</strong> ${formatRich(mp.a)}</span>
         </div>
       `).join('');
+    } else if (p.kind === 'mindmap') {
+      inner = `<ul>${(p.branches || []).map(br => `<li><strong>${formatRich(br.label)}:</strong> ${formatRich(br.detail || '')}</li>`).join('')}</ul>`;
     } else if (p.kind === 'quickCheck') {
       inner = `<div class="doc-box"><strong>⚡ اختبر نفسك:</strong> ${formatRich(p.q)}<br/><span class="doc-ok"><strong>الجواب:</strong> ${formatRich(p.a)}</span></div>`;
     }
@@ -159,7 +161,7 @@ export function buildExercisesDoc(subjectName, tutorExercises = [], quickQuizzes
     qHtml.push(`
       <div class="doc-sec">
         <h3>التمرين ${n} (${escapeHtml(ex.title || ex.topic || 'تطبيق')})</h3>
-        <p>${escapeHtml(ex.prompt)}</p>
+        <p>${escapeHtml(ex.question || ex.prompt || '')}</p>
         ${ex.options?.length ? `<ol>${ex.options.map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ol>` : '<div class="doc-answer-lines"></div>'}
       </div>
     `);

@@ -39,8 +39,8 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v9.0 assertions: official curriculum order + 228/228 LONG comprehensive lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
-assert.equal(bundle.version, '9.0', 'Expected bundle version 9.0');
+// v10.0 assertions: official curriculum order + 228/228 LONG lessons + Assistant + Smart Review + 1:1 lesson quizzes + 204 official PDFs + 43 sources + Memory Lab
+assert.equal(bundle.version, '10.0', 'Expected bundle version 10.0');
 for (const s of subjects) {
   for (const u of s.units) {
     assert.ok(u.term && u.term.length > 0, `Missing term label on unit ${u.title} in ${s.key}`);

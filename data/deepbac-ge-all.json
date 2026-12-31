@@ -3625,7 +3625,7 @@
       "activeLessonPill": "linear-gradient(135deg, rgba(254, 240, 138, 0.55), rgba(94, 234, 212, 0.45))"
     }
   },
-  "version": "9.0",
+  "version": "10.0",
   "masterLessons": {
     "subjects": {
       "accounting": {

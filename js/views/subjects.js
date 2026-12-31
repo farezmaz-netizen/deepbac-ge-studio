@@ -5,10 +5,17 @@
 
 import { SUBJECTS } from '../data/curriculum.js';
 import { getLessonParts, getLessonStats, FULL_LESSONS } from '../data/lessons/index.js';
+import { getLessonExercises } from '../data/lesson-quiz-engine.js';
 import { MASTER_LESSONS } from '../data/master-lessons.js';
 import { buildLessonDoc, buildSubjectBookletDoc, openDocModal } from '../pdf.js';
 import { state, toggleLesson, setLessonNote, saveState, escapeHtml, formatRich } from '../state.js';
 import { ICONS } from '../icons.js';
+
+const OFFICIAL_HOURS = {
+  accounting: '135 ساعة · 5 ميادين · 17 وحدة',
+  economics: '76 ساعة · 4 ميادين · 11 وحدة',
+  law: '54 ساعة · 3 ميادين · 9 وحدات'
+};
 
 const BOOK_COLORS = {
   accounting: '#f59e0b', economics: '#059669', math: '#2563eb', law: '#b45309',
@@ -304,6 +311,22 @@ function renderPartContent(part) {
     `;
   }
 
+  if (part.kind === 'mindmap') {
+    return `
+      <div${dirAttr} class="mm-wrap">
+        <div class="mm-root">${formatRich(part.rootTitle)}</div>
+        <div class="mm-branches">
+          ${(part.branches || []).map(br => `
+            <div class="mm-node" style="--mm-color:${br.color || '#0b3c5d'};">
+              <strong>${formatRich(br.label)}</strong>
+              ${br.detail ? `<p>${formatRich(br.detail)}</p>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
   if (part.kind === 'quickCheck') {
     const isOpen = qcRevealed.has(part.lessonId);
     const isRewarded = state.quickChecksDone?.includes(part.lessonId);
@@ -351,6 +374,10 @@ export function renderSubjectDetail(subjectKey) {
   const totalDone = flatLessons.filter(l => state.completedLessons.includes(l.id)).length;
   const parts = getLessonParts(currentLesson.id, currentLesson.title);
   const stats = getLessonStats(currentLesson.id);
+  const lessonExCount = getLessonExercises(currentLesson.id).length;
+  const remainingMinutes = flatLessons
+    .filter(l => !state.completedLessons.includes(l.id))
+    .reduce((sum, l) => sum + getLessonStats(l.id).readTime, 0);
   if (activePartIdx >= parts.length) activePartIdx = 0;
 
   const uniqueTerms = [...new Set(s.units.map(u => u.term).filter(Boolean))];
@@ -376,6 +403,7 @@ export function renderSubjectDetail(subjectKey) {
         <div class="guide-head-card">
           <strong>${escapeHtml(s.shortName)}</strong>
           <span>${s.units.length} محاور/فصول · ${flatLessons.length} درساً مطوّلاً</span>
+          ${OFFICIAL_HOURS[s.key] ? `<small style="display:block;font-size:.7rem;opacity:.88;margin-top:3px;">${OFFICIAL_HOURS[s.key]}</small>` : ''}
         </div>
         <button class="btn btn-amber btn-sm" id="subject-export-pdf" style="width:100%;">${ICONS.download} كتيّب المادة PDF (${flatLessons.length} درساً)</button>
         <div class="search-wrap">
@@ -390,8 +418,8 @@ export function renderSubjectDetail(subjectKey) {
           </div>
         ` : ''}
 
-        <div style="display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--ap-muted);padding-inline:4px;">
-          <span>تقدّمك في المادة</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:.76rem;font-weight:800;color:var(--ap-muted);padding-inline:4px;gap:6px;flex-wrap:wrap;">
+          <span>المتبقي: ~${remainingMinutes} د</span>
           <span class="badge badge-cyan ltr-num">${totalDone} / ${flatLessons.length}</span>
         </div>
 
@@ -460,7 +488,9 @@ export function renderSubjectDetail(subjectKey) {
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'فهمت الدرس! (<span class="ltr-num">+10 XP</span>)'}</button>
-              <button class="btn btn-amber btn-sm" data-nav="tutor/practice/${s.key}">تمارين ${escapeHtml(s.shortName)}</button>
+              <button class="btn btn-amber btn-sm" data-nav="exercises/lesson/${currentLesson.id}">✍️ تمارين هذا الدرس (${lessonExCount})</button>
+              <button class="btn btn-navy btn-sm" data-nav="smart-review/${currentLesson.id}">🎯 مراجعة ذكية (0–10)</button>
+              <button class="btn btn-secondary btn-sm" data-nav="assistant/${s.key}/${currentLesson.id}">🤖 اسأل المساعد</button>
             </div>
           </div>
 

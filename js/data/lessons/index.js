@@ -205,6 +205,38 @@ export function getLessonParts(lessonId, fallbackTitle) {
     });
   }
 
+  if (data.sections?.length || data.glossary?.length) {
+    parts.push({
+      id: 'mindmap',
+      label: isLtr ? (isFr ? '🗺️ Carte mentale de la leçon' : '🗺️ Visual Mind Map') : '🗺️ الخريطة الذهنية للدرس',
+      kind: 'mindmap',
+      rootTitle: fallbackTitle,
+      branches: [
+        ...(data.sections || []).map(sec => ({
+          label: sec.heading.replace(/^\d+[\.\-]\s*/, ''),
+          detail: sec.formula || (sec.points?.[0] || '').slice(0, 75),
+          color: '#0b3c5d'
+        })),
+        ...(data.glossary?.length ? [{
+          label: isLtr ? (isFr ? 'Notions clés' : 'Key terms') : 'أهم المصطلحات',
+          detail: data.glossary.slice(0, 3).map(g => g.term).join(' · '),
+          color: '#0d9488'
+        }] : []),
+        ...(data.mistake ? [{
+          label: isLtr ? (isFr ? 'Piège à éviter' : 'Trap to avoid') : 'فخ الامتحان',
+          detail: data.mistake.slice(0, 85),
+          color: '#b91c1c'
+        }] : []),
+        ...(data.trick ? [{
+          label: isLtr ? (isFr ? 'Astuce 20/20' : '20/20 Tip') : 'حيلة 20/20',
+          detail: data.trick.slice(0, 85),
+          color: '#b45309'
+        }] : [])
+      ],
+      isLtr
+    });
+  }
+
   if (data.quickCheck) {
     parts.push({
       id: 'quick',

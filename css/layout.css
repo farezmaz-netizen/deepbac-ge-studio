@@ -69,7 +69,7 @@
 .db-nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -80,8 +80,8 @@
 
 .db-nav-link {
   position: relative;
-  padding: 8px 12px;
-  font-size: 0.92rem;
+  padding: 8px 9px;
+  font-size: 0.87rem;
   font-weight: 700;
   color: var(--ap-navy);
   white-space: nowrap;

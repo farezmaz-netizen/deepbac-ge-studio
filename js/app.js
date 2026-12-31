@@ -1,25 +1,30 @@
 /* =====================================================================
-   DeepBac — شعبة تسيير واقتصاد | التطبيق الرئيسي (شريط علوي مطابق للأصل)
+   DeepBac — شعبة تسيير واقتصاد | التطبيق الرئيسي (الإصدار 10.0)
+   يشمل: المساعد الذكي · المراجعة الذكية · الدروس · التمارين 1:1 · البكالوريات
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=9.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=9.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=9.0';
-import { renderExams, bindExams } from './views/exams.js?v=9.0';
-import { renderLibrary, bindLibrary } from './views/library.js?v=9.0';
-import { renderMemory, bindMemory, setMemoryTab, stopMemoryTimers } from './views/memory.js?v=9.0';
-import { renderTools, bindTools } from './views/tools.js?v=9.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=9.0';
-import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=9.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=10.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=10.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=10.0';
+import { renderExams, bindExams } from './views/exams.js?v=10.0';
+import { renderAssistant, bindAssistant, setAssistantContext } from './views/assistant.js?v=10.0';
+import { renderSmartReview, bindSmartReview, setSmartReviewLesson } from './views/smart-review.js?v=10.0';
+import { renderLibrary, bindLibrary } from './views/library.js?v=10.0';
+import { renderMemory, bindMemory, setMemoryTab, stopMemoryTimers } from './views/memory.js?v=10.0';
+import { renderTools, bindTools } from './views/tools.js?v=10.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=10.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=10.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
-  { route: 'tutor', match: 'tutor', label: 'الأستاذ' },
+  { route: 'assistant', match: 'assistant', label: 'المساعد' },
+  { route: 'smart-review', match: 'smart-review', label: 'المراجعة' },
   { route: 'subjects', match: 'subjects', label: 'الدروس' },
   { route: 'exercises', match: 'exercises', label: 'التمارين' },
   { route: 'exams', match: 'exams', label: 'البكالوريات' },
-  { route: 'memory', match: 'memory', label: 'الذاكرة والخيال' },
+  { route: 'tutor', match: 'tutor', label: 'الأستاذ' },
+  { route: 'memory', match: 'memory', label: 'الذاكرة' },
   { route: 'library', match: 'library', label: 'ملفاتي' },
   { route: 'wellness', match: 'wellness', label: 'نصائح' }
 ];
@@ -64,7 +69,7 @@ function navigate(path) {
 function updateChrome(section, param) {
   const activeKey =
     section === 'subject' ? 'subjects' :
-    section === 'exercises' && param === 'cards' ? 'cards' :
+    section === 'exercises' && param === 'cards' ? 'exercises' :
     section;
 
   document.querySelectorAll('[data-nav-key]').forEach(el => {
@@ -80,25 +85,35 @@ function render() {
   const root = document.querySelector('#page-root');
   if (!root) return;
 
-  if (section !== 'memory') {
-    stopMemoryTimers();
-  }
+  if (section !== 'memory') stopMemoryTimers();
+
   if (section === 'exercises') {
-    setExercisesTab(param === 'cards' ? 'cards' : param === 'bank' ? 'bank' : 'quiz');
+    if (param === 'lesson' && param2) setExercisesTab('lesson', param2);
+    else if (param === 'cards') setExercisesTab('cards');
+    else if (param === 'quiz') setExercisesTab('quiz');
+    else if (param === 'bank') setExercisesTab('bank');
   }
   if (section === 'tutor') {
     if (param) setTutorTab(param);
     if (param2) setTutorSubject(param2);
   }
-  if (section === 'memory' && param) {
-    setMemoryTab(param);
-  }
+  if (section === 'memory' && param) setMemoryTab(param);
+  if (section === 'assistant' && param) setAssistantContext(param, param2 || null);
+  if (section === 'smart-review' && param) setSmartReviewLesson(param);
 
   updateChrome(section, param);
 
   const ctx = { rerender: render, toast, openModal, navigate };
 
   switch (section) {
+    case 'assistant':
+      root.innerHTML = renderAssistant();
+      bindAssistant(root, ctx);
+      break;
+    case 'smart-review':
+      root.innerHTML = renderSmartReview();
+      bindSmartReview(root, ctx);
+      break;
     case 'tutor':
       root.innerHTML = renderTutor();
       bindTutor(root, ctx);
@@ -178,12 +193,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v15')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v15', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v16')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v16', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=15').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=16').then(reg => reg.update()).catch(() => {});
   }
 
   render();

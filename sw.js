@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bac-ge-studio-v15';
+const CACHE_NAME = 'bac-ge-studio-v16';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const ASSETS = [
   './js/data/exam-papers.js',
   './js/data/curated-sources.js',
   './js/data/memory-lab.js',
+  './js/data/lesson-quiz-engine.js',
   './vendor/pdfjs/pdf.min.mjs',
   './vendor/pdfjs/pdf.worker.min.mjs',
   './js/data/practice.js',
@@ -46,6 +47,8 @@ const ASSETS = [
   './js/data/lessons/deep-french.js',
   './js/data/lessons/deep-english.js',
   './js/views/dashboard.js',
+  './js/views/assistant.js',
+  './js/views/smart-review.js',
   './js/views/subjects.js',
   './js/views/exercises.js',
   './js/views/exams.js',
