@@ -4,13 +4,13 @@
    + زر «تحميل ملف HTML مستقل للطباعة» للعمل دون إنترنت 100%
    ===================================================================== */
 
-import { escapeHtml } from './state.js';
+import { escapeHtml, formatRich } from './state.js';
 
 function renderTable(headers, rows) {
   return `
     <table class="doc-table">
-      <thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <thead><tr>${headers.map(h => `<th>${formatRich(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${formatRich(c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
   `;
 }
@@ -20,8 +20,8 @@ function docHeader(title, metaItems = []) {
     <div class="doc-header">
       <div class="doc-republic">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</div>
       <div class="doc-sub">منصة تسيير واقتصاد المتكاملة · بكالوريا 2027 · وثيقة مراجعة جاهزة للطباعة (PDF)</div>
-      <h1 class="doc-title">${escapeHtml(title)}</h1>
-      ${metaItems.length ? `<div class="doc-meta">${metaItems.map(m => `<span>${escapeHtml(m)}</span>`).join('')}</div>` : ''}
+      <h1 class="doc-title">${formatRich(title)}</h1>
+      ${metaItems.length ? `<div class="doc-meta">${metaItems.map(m => `<span>${formatRich(m)}</span>`).join('')}</div>` : ''}
     </div>
   `;
 }
@@ -33,35 +33,67 @@ export function buildLessonDoc(subject, lesson, parts, note = '') {
     let inner = '';
     if (p.kind === 'hook') {
       inner = `
-        ${p.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم في 10 ثوانٍ:</strong> ${escapeHtml(p.hook)}</div>` : ''}
-        ${p.why ? `<p><strong>🎯 الأهمية في البكالوريا:</strong> ${escapeHtml(p.why)}</p>` : ''}
-        <p>${escapeHtml(p.text)}</p>
+        ${p.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم في 10 ثوانٍ:</strong> ${formatRich(p.hook)}</div>` : ''}
+        ${p.why ? `<p><strong>🎯 الأهمية في البكالوريا:</strong> ${formatRich(p.why)}</p>` : ''}
+        <p>${formatRich(p.text)}</p>
       `;
+    } else if (p.kind === 'deep') {
+      inner = `
+        ${p.intro ? `<p>${formatRich(p.intro)}</p>` : ''}
+        ${(p.sections || []).map(sec => `
+          <div style="margin-top:10px;">
+            <h4 style="margin:6px 0 4px;">${formatRich(sec.heading)}</h4>
+            <p>${formatRich(sec.body)}</p>
+            ${sec.points?.length ? `<ul>${sec.points.map(pt => `<li>${formatRich(pt)}</li>`).join('')}</ul>` : ''}
+            ${sec.formula ? `<div class="doc-box doc-box-info" dir="ltr" style="font-family:monospace;"><strong>📐</strong> ${formatRich(sec.formula)}</div>` : ''}
+            ${sec.table?.headers?.length ? renderTable(sec.table.headers, sec.table.rows || []) : ''}
+          </div>
+        `).join('')}
+      `;
+    } else if (p.kind === 'glossary') {
+      inner = `<ul>${(p.items || []).map(g => `<li><strong>${formatRich(g.term)}:</strong> ${formatRich(g.def)}</li>`).join('')}</ul>`;
     } else if (p.kind === 'steps' || p.kind === 'overview') {
       inner = `
-        ${p.text ? `<p>${escapeHtml(p.text)}</p>` : ''}
-        ${p.bullets?.length ? `<ol>${p.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ol>` : ''}
-        ${p.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${escapeHtml(p.mistake)}</div>` : ''}
+        ${p.text ? `<p>${formatRich(p.text)}</p>` : ''}
+        ${p.bullets?.length ? `<ol>${p.bullets.map(b => `<li>${formatRich(b)}</li>`).join('')}</ol>` : ''}
+        ${p.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${formatRich(p.mistake)}</div>` : ''}
       `;
     } else if (p.kind === 'table') {
       inner = renderTable(p.headers, p.rows);
+    } else if (p.kind === 'workedExamples') {
+      inner = (p.items || []).map(ex => `
+        <div class="doc-box doc-box-info" style="margin-top:8px;">
+          <strong>${formatRich(ex.title)}</strong>
+          <p>${formatRich(ex.problem)}</p>
+          <ol>${(ex.solution || []).map(st => `<li>${formatRich(st)}</li>`).join('')}</ol>
+        </div>
+      `).join('');
     } else if (p.kind === 'example') {
       inner = `
-        ${p.example ? `<div class="doc-box doc-box-info"><strong>✍️ مثال تطبيقي:</strong> ${escapeHtml(p.example)}</div>` : ''}
-        ${p.trick ? `<div class="doc-box doc-box-tip"><strong>💡 حيلة البكالوريا (20/20):</strong> ${escapeHtml(p.trick)}</div>` : ''}
+        ${p.example ? `<div class="doc-box doc-box-info"><strong>✍️ مثال تطبيقي:</strong> ${formatRich(p.example)}</div>` : ''}
+        ${p.trick ? `<div class="doc-box doc-box-tip"><strong>💡 حيلة البكالوريا (20/20):</strong> ${formatRich(p.trick)}</div>` : ''}
       `;
+    } else if (p.kind === 'checklist') {
+      inner = `<ul>${(p.items || []).map(c => `<li>✅ ${formatRich(c)}</li>`).join('')}</ul>`;
+    } else if (p.kind === 'miniPractice') {
+      inner = (p.items || []).map((mp, mIdx) => `
+        <div class="doc-box" style="margin-top:8px;">
+          <strong>تطبيق ${mIdx + 1}:</strong> ${formatRich(mp.q)}
+          <br/><span class="doc-ok"><strong>الحل:</strong> ${formatRich(mp.a)}</span>
+        </div>
+      `).join('');
     } else if (p.kind === 'quickCheck') {
-      inner = `<div class="doc-box"><strong>⚡ اختبر نفسك:</strong> ${escapeHtml(p.q)}<br/><span class="doc-ok"><strong>الجواب:</strong> ${escapeHtml(p.a)}</span></div>`;
+      inner = `<div class="doc-box"><strong>⚡ اختبر نفسك:</strong> ${formatRich(p.q)}<br/><span class="doc-ok"><strong>الجواب:</strong> ${formatRich(p.a)}</span></div>`;
     }
-    return `<section class="doc-sec"${dirAttr}><h3>${idx + 1}. ${escapeHtml(p.label)}</h3>${inner}</section>`;
+    return `<section class="doc-sec"${dirAttr}><h3>${idx + 1}. ${formatRich(p.label)}</h3>${inner}</section>`;
   }).join('');
 
   return `
     <div class="doc-paper">
       ${docHeader(lesson.title, [`المادة: ${subject.name}`, `المعامل: ${subject.coefficient}`, lesson.unitTitle || ''])}
       ${partsHtml}
-      ${note ? `<section class="doc-sec"><h3>ملاحظاتي الخاصة</h3><div class="doc-box">${escapeHtml(note)}</div></section>` : ''}
-      <div class="doc-footer">دليل بكالوريا تسيير واقتصاد — وثيقة مولّدة محلياً داخل التطبيق</div>
+      ${note ? `<section class="doc-sec"><h3>ملاحظاتي الخاصة</h3><div class="doc-box">${formatRich(note)}</div></section>` : ''}
+      <div class="doc-footer">دليل بكالوريا تسيير واقتصاد (الإصدار 9.0 المطوّل) — وثيقة مولّدة محلياً داخل التطبيق</div>
     </div>
   `;
 }
@@ -75,23 +107,35 @@ export function buildSubjectBookletDoc(subject, fullLessonsMap, master) {
     if (!d) return '';
     return `
       <section class="doc-sec doc-lesson-block"${dirAttr}>
-        <h3>${idx + 1}. ${escapeHtml(l.title)} <small>(${escapeHtml(l.unitTitle)})</small></h3>
-        ${d.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم السريع:</strong> ${escapeHtml(d.hook)}</div>` : ''}
-        <p>${escapeHtml(d.overview || '')}</p>
-        ${d.keyPoints?.length ? `<ol>${d.keyPoints.map(k => `<li>${escapeHtml(k)}</li>`).join('')}</ol>` : ''}
-        ${d.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${escapeHtml(d.mistake)}</div>` : ''}
+        <h3>${idx + 1}. ${formatRich(l.title)} <small>(${formatRich(l.unitTitle)})</small></h3>
+        ${d.hook ? `<div class="doc-box doc-box-tip"><strong>🎬 الفهم السريع:</strong> ${formatRich(d.hook)}</div>` : ''}
+        ${d.intro ? `<p>${formatRich(d.intro)}</p>` : `<p>${formatRich(d.overview || '')}</p>`}
+        ${(d.sections || []).map(sec => `
+          <div>
+            <h4 style="margin:6px 0 3px;">${formatRich(sec.heading)}</h4>
+            <p>${formatRich(sec.body)}</p>
+            ${sec.points?.length ? `<ul>${sec.points.map(pt => `<li>${formatRich(pt)}</li>`).join('')}</ul>` : ''}
+            ${sec.formula ? `<div class="doc-box doc-box-info" dir="ltr" style="font-family:monospace;">${formatRich(sec.formula)}</div>` : ''}
+            ${sec.table?.headers?.length ? renderTable(sec.table.headers, sec.table.rows || []) : ''}
+          </div>
+        `).join('')}
+        ${d.glossary?.length ? `<div><strong>المصطلحات:</strong><ul>${d.glossary.map(g => `<li><strong>${formatRich(g.term)}:</strong> ${formatRich(g.def)}</li>`).join('')}</ul></div>` : ''}
+        ${d.keyPoints?.length ? `<ol>${d.keyPoints.map(k => `<li>${formatRich(k)}</li>`).join('')}</ol>` : ''}
+        ${d.mistake ? `<div class="doc-box doc-box-warn"><strong>⚠️ فخ شائع:</strong> ${formatRich(d.mistake)}</div>` : ''}
         ${d.table ? renderTable(d.table.headers, d.table.rows) : ''}
-        ${d.example ? `<div class="doc-box doc-box-info"><strong>مثال:</strong> ${escapeHtml(d.example)}</div>` : ''}
-        ${d.trick ? `<div class="doc-box doc-box-tip"><strong>حيلة 20/20:</strong> ${escapeHtml(d.trick)}</div>` : ''}
+        ${(d.workedExamples || []).map(ex => `<div class="doc-box doc-box-info"><strong>${formatRich(ex.title)}:</strong> ${formatRich(ex.problem)}<ol>${(ex.solution || []).map(st => `<li>${formatRich(st)}</li>`).join('')}</ol></div>`).join('')}
+        ${d.example ? `<div class="doc-box doc-box-info"><strong>مثال:</strong> ${formatRich(d.example)}</div>` : ''}
+        ${d.trick ? `<div class="doc-box doc-box-tip"><strong>حيلة 20/20:</strong> ${formatRich(d.trick)}</div>` : ''}
+        ${(d.miniPractice || []).map((mp, mIdx) => `<div class="doc-box"><strong>تطبيق ${mIdx + 1}:</strong> ${formatRich(mp.q)} — <span class="doc-ok">${formatRich(mp.a)}</span></div>`).join('')}
       </section>
     `;
   }).join('');
 
   const masterHtml = master ? `
     <section class="doc-sec doc-page-break">
-      <h2>ملخص الأستاذ الشامل — الحيل والفخاخ (${escapeHtml(subject.shortName)})</h2>
-      <div class="doc-box doc-box-tip"><strong>💡 حيل الأساتذة:</strong><ul>${master.tricks.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>
-      <div class="doc-box doc-box-warn"><strong>⚠️ فخاخ البكالوريا الشائعة:</strong><ul>${master.traps.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>
+      <h2>ملخص الأستاذ الشامل — الحيل والفخاخ (${formatRich(subject.shortName)})</h2>
+      <div class="doc-box doc-box-tip"><strong>💡 حيل الأساتذة:</strong><ul>${master.tricks.map(t => `<li>${formatRich(t)}</li>`).join('')}</ul></div>
+      <div class="doc-box doc-box-warn"><strong>⚠️ فخاخ البكالوريا الشائعة:</strong><ul>${master.traps.map(t => `<li>${formatRich(t)}</li>`).join('')}</ul></div>
     </section>
   ` : '';
 

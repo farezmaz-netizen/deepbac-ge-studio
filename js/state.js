@@ -188,3 +188,7 @@ export function escapeHtml(str) {
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 }
+
+export function formatRich(str) {
+  return escapeHtml(str).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+}

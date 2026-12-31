@@ -3,15 +3,15 @@
    ===================================================================== */
 
 import { state } from './state.js';
-import { renderDashboard, bindDashboard } from './views/dashboard.js?v=8.0';
-import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=8.0';
-import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=8.0';
-import { renderExams, bindExams } from './views/exams.js?v=8.0';
-import { renderLibrary, bindLibrary } from './views/library.js?v=8.0';
-import { renderMemory, bindMemory, setMemoryTab, stopMemoryTimers } from './views/memory.js?v=8.0';
-import { renderTools, bindTools } from './views/tools.js?v=8.0';
-import { renderWellness, bindWellness } from './views/wellness.js?v=8.0';
-import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=8.0';
+import { renderDashboard, bindDashboard } from './views/dashboard.js?v=9.0';
+import { renderSubjectsList, bindSubjectsList, renderSubjectDetail, bindSubjectDetail } from './views/subjects.js?v=9.0';
+import { renderExercises, bindExercises, setExercisesTab } from './views/exercises.js?v=9.0';
+import { renderExams, bindExams } from './views/exams.js?v=9.0';
+import { renderLibrary, bindLibrary } from './views/library.js?v=9.0';
+import { renderMemory, bindMemory, setMemoryTab, stopMemoryTimers } from './views/memory.js?v=9.0';
+import { renderTools, bindTools } from './views/tools.js?v=9.0';
+import { renderWellness, bindWellness } from './views/wellness.js?v=9.0';
+import { renderTutor, bindTutor, setTutorTab, setTutorSubject } from './views/tutor.js?v=9.0';
 
 const TOP_NAV = [
   { route: 'home', label: 'الرئيسية' },
@@ -178,12 +178,12 @@ function initShell() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v14')) {
-        sessionStorage.setItem('deepbac_sw_reloaded_v14', '1');
+      if (hadController && !sessionStorage.getItem('deepbac_sw_reloaded_v15')) {
+        sessionStorage.setItem('deepbac_sw_reloaded_v15', '1');
         location.reload();
       }
     });
-    navigator.serviceWorker.register('./sw.js?v=14').then(reg => reg.update()).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=15').then(reg => reg.update()).catch(() => {});
   }
 
   render();

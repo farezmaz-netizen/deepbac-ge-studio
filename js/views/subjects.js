@@ -1,13 +1,13 @@
 /* =====================================================================
-   الدروس + قارئ الدرس التفاعلي الممتع (228 / 228 درساً مرتّباً وفق التدرج السنوي!)
-   خريطة الفصول الثلاثة + قصة خيالية في 10 ثوانٍ + خطوات واضحة + تحذير الفخ + تحدٍ فوري
+   الدروس + قارئ الدرس المطوّل التفاعلي (228 / 228 درساً وافياً مرتّباً رسمياً!)
+   الإصدار 9.0: تمهيد قصصي + شرح مفصّل كامل + مصطلحات + أمثلة محلولة + تدريبات
    ===================================================================== */
 
 import { SUBJECTS } from '../data/curriculum.js';
-import { getLessonParts, FULL_LESSONS } from '../data/lessons/index.js';
+import { getLessonParts, getLessonStats, FULL_LESSONS } from '../data/lessons/index.js';
 import { MASTER_LESSONS } from '../data/master-lessons.js';
 import { buildLessonDoc, buildSubjectBookletDoc, openDocModal } from '../pdf.js';
-import { state, toggleLesson, setLessonNote, saveState, escapeHtml } from '../state.js';
+import { state, toggleLesson, setLessonNote, saveState, escapeHtml, formatRich } from '../state.js';
 import { ICONS } from '../icons.js';
 
 const BOOK_COLORS = {
@@ -27,7 +27,8 @@ let activePartIdx = 0;
 let showAllParts = true;
 let sideSearch = '';
 let termFilter = 'all';
-let qcRevealed = new Set(); // revealed quickCheck lesson IDs
+let qcRevealed = new Set();
+let mpRevealed = new Set(); // revealed miniPractice item keys `${lessonId}:${idx}`
 
 export function renderSubjectsList() {
   const sections = [
@@ -51,8 +52,8 @@ export function renderSubjectsList() {
   return `
     <div class="db-container">
       <div class="vl-intro">
-        <h1>دروس البكالوريا — مرتّبة حسب المنهاج الرسمي</h1>
-        <p>جميع دروس شعبة تسيير واقتصاد (228 درساً) مرتّبة وفق <strong>التدرج السنوي الجزائري (الفصل 1 ← 2 ← 3)</strong>، وبأسلوب قصصي ممتع وواضح: تشبيه خيالي في 10 ثوانٍ، قواعد خطوة بخطوة، فخاخ شائعة، مثال السبورة، واختبار فهم خاطف!</p>
+        <h1>موسوعة دروس البكالوريا — شرح طويل ومفصّل ووافٍ</h1>
+        <p>جميع دروس شعبة تسيير واقتصاد (<strong>228 درساً</strong>) مرتّبة وفق <strong>التدرج السنوي الجزائري (الفصل 1 ← 2 ← 3)</strong>، وكل درس الآن <strong>مطوّل وشامل</strong> كحصة خصوصية كاملة: تمهيد خيالي، محاور مفصّلة، قاموس مصطلحات، أمثلة محلولة خطوة بخطوة، قائمة المصحّح، وتدريبات ذاتية بالحلول الكاملة!</p>
         <div class="vl-switch-wrap">
           <div class="vl-switch" role="radiogroup" aria-label="تصفية الشعبة والتصنيف">
             <span class="vl-switch-tag">⇄ التصنيف</span>
@@ -120,19 +121,65 @@ function renderPartContent(part) {
         ${part.hook ? `
           <div class="lesson-story-card">
             <strong>${part.isLtr ? '🎬 Picture it in 10 seconds:' : '🎬 تخيّل الفكرة في 10 ثوانٍ:'}</strong>
-            <p>${escapeHtml(part.hook)}</p>
+            <p>${formatRich(part.hook)}</p>
           </div>
         ` : ''}
         ${part.why ? `
           <div class="lesson-why-strip">
             <span>${part.isLtr ? '🎯 Why it matters at BAC:' : '🎯 لماذا يهمّك هذا الدرس في البكالوريا؟'}</span>
-            <strong>${escapeHtml(part.why)}</strong>
+            <strong>${formatRich(part.why)}</strong>
           </div>
         ` : ''}
         <div class="lesson-summary-box">
-          <strong>${part.isLtr ? '📌 In simple words:' : '📌 الخلاصة الصافية ببساطة:'}</strong>
-          <p>${escapeHtml(part.text)}</p>
+          <strong>${part.isLtr ? '📌 In simple words:' : '📌 الفكرة الجامعة ببساطة:'}</strong>
+          <p>${formatRich(part.text)}</p>
         </div>
+      </div>
+    `;
+  }
+
+  if (part.kind === 'deep') {
+    return `
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:16px;">
+        ${part.intro ? `<div class="lesson-deep-intro">${formatRich(part.intro)}</div>` : ''}
+        ${(part.sections || []).map(sec => `
+          <div class="lesson-deep-section">
+            <h4 class="lesson-deep-heading">${formatRich(sec.heading)}</h4>
+            <p class="lesson-deep-body">${formatRich(sec.body)}</p>
+            ${sec.points?.length ? `
+              <ul class="lesson-deep-points">
+                ${sec.points.map(pt => `<li>${formatRich(pt)}</li>`).join('')}
+              </ul>
+            ` : ''}
+            ${sec.formula ? `
+              <div class="lesson-formula-box" dir="ltr">
+                <span class="lesson-formula-label">${part.isLtr ? '📐 Key Formula / Structure' : '📐 القانون / الصيغة المرجعية'}</span>
+                ${formatRich(sec.formula)}
+              </div>
+            ` : ''}
+            ${sec.table?.headers?.length ? `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr>${sec.table.headers.map(h => `<th>${formatRich(h)}</th>`).join('')}</tr></thead>
+                  <tbody>${(sec.table.rows || []).map(r => `<tr>${r.map(c => `<td>${formatRich(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (part.kind === 'glossary') {
+    return `
+      <div${dirAttr} class="lesson-glossary-grid">
+        ${(part.items || []).map(g => `
+          <div class="lesson-glossary-card">
+            <strong>${formatRich(g.term)}</strong>
+            <p>${formatRich(g.def)}</p>
+          </div>
+        `).join('')}
       </div>
     `;
   }
@@ -145,7 +192,7 @@ function renderPartContent(part) {
             ${part.bullets.map((b, i) => `
               <div class="lesson-step-item">
                 <span class="lesson-step-num tabular">${i + 1}</span>
-                <p>${escapeHtml(b)}</p>
+                <p>${formatRich(b)}</p>
               </div>
             `).join('')}
           </div>
@@ -153,7 +200,7 @@ function renderPartContent(part) {
         ${part.mistake ? `
           <div class="lesson-mistake-card">
             <strong>${part.isLtr ? '⚠️ #1 Common Trap (Avoid it!):' : '⚠️ انتبه! أشهر فخ يقع فيه التلاميذ:'}</strong>
-            <p>${escapeHtml(part.mistake)}</p>
+            <p>${formatRich(part.mistake)}</p>
           </div>
         ` : ''}
       </div>
@@ -164,9 +211,32 @@ function renderPartContent(part) {
     return `
       <div${dirAttr} class="table-wrap">
         <table>
-          <thead><tr>${part.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-          <tbody>${part.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          <thead><tr>${part.headers.map(h => `<th>${formatRich(h)}</th>`).join('')}</tr></thead>
+          <tbody>${part.rows.map(r => `<tr>${r.map(c => `<td>${formatRich(c)}</td>`).join('')}</tr>`).join('')}</tbody>
         </table>
+      </div>
+    `;
+  }
+
+  if (part.kind === 'workedExamples') {
+    return `
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:14px;">
+        ${(part.items || []).map(ex => `
+          <div class="lesson-worked-card">
+            <div class="lesson-worked-head">${formatRich(ex.title)}</div>
+            <div class="lesson-worked-problem">
+              <strong>${part.isLtr ? 'Problem / Prompt: ' : 'المعطيات / المطلوب: '}</strong>${formatRich(ex.problem)}
+            </div>
+            <div class="lesson-worked-sol">
+              ${(ex.solution || []).map((st, sIdx) => `
+                <div class="lesson-worked-step">
+                  <span class="lesson-worked-step-idx tabular">${sIdx + 1}</span>
+                  <span>${formatRich(st)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
       </div>
     `;
   }
@@ -176,16 +246,60 @@ function renderPartContent(part) {
       <div${dirAttr} style="display:flex;flex-direction:column;gap:12px;">
         ${part.example ? `
           <div class="lesson-board-card">
-            <strong>${part.isLtr ? '✍️ Blackboard Example:' : '✍️ مثال محلول على السبورة:'}</strong>
-            <p>${escapeHtml(part.example)}</p>
+            <strong>${part.isLtr ? '✍️ Quick Blackboard Example:' : '✍️ مثال السبورة السريع:'}</strong>
+            <p>${formatRich(part.example)}</p>
           </div>
         ` : ''}
         ${part.trick ? `
           <div class="lesson-trick-card">
             <strong>${part.isLtr ? '💡 Golden 20/20 Tip:' : '💡 حيلة البكالوريا الذهبية (20/20):'}</strong>
-            <p>${escapeHtml(part.trick)}</p>
+            <p>${formatRich(part.trick)}</p>
           </div>
         ` : ''}
+      </div>
+    `;
+  }
+
+  if (part.kind === 'checklist') {
+    return `
+      <div${dirAttr} class="lesson-checklist-box">
+        ${(part.items || []).map(item => `
+          <div class="lesson-checklist-item">
+            <span>✅</span>
+            <span>${formatRich(item)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  if (part.kind === 'miniPractice') {
+    return `
+      <div${dirAttr} style="display:flex;flex-direction:column;gap:12px;">
+        ${(part.items || []).map((mp, idx) => {
+          const mpKey = `${part.lessonId}:${idx}`;
+          const isOpen = mpRevealed.has(mpKey);
+          return `
+            <div class="lesson-practice-card">
+              <div class="lesson-practice-q">
+                <span class="badge badge-amber" style="margin-inline-end:6px;">${part.isLtr ? `Practice ${idx + 1}` : `تطبيق ${idx + 1}`}</span>
+                ${formatRich(mp.q)}
+              </div>
+              ${isOpen ? `
+                <div class="lesson-practice-a">
+                  <strong>${part.isLtr ? '✅ Full Solution: ' : '✅ الحل النموذجي المفصّل: '}</strong>
+                  ${formatRich(mp.a)}
+                </div>
+              ` : `
+                <div>
+                  <button class="btn btn-navy btn-sm" data-mp-reveal="${mpKey}">
+                    ${part.isLtr ? 'Show full solution' : 'أنجزته! اعرض الحل الكامل'}
+                  </button>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('')}
       </div>
     `;
   }
@@ -197,17 +311,17 @@ function renderPartContent(part) {
       <div${dirAttr} class="lesson-qc-card">
         <div class="lesson-qc-head">
           <span class="badge badge-cyan">${part.isLtr ? '⚡ Instant Active Recall' : '⚡ استذكار نشط سريع'}</span>
-          ${isRewarded ? `<span class="badge badge-green">✓ +5 XP</span>` : ''}
+          ${isRewarded ? `<span class="badge badge-green">✓ <span class="ltr-num">+5 XP</span></span>` : ''}
         </div>
-        <p class="lesson-qc-q">${escapeHtml(part.q)}</p>
+        <p class="lesson-qc-q">${formatRich(part.q)}</p>
         ${isOpen ? `
           <div class="lesson-qc-a">
             <strong>${part.isLtr ? '✅ Answer:' : '✅ الإجابة النموذجية:'}</strong>
-            <p>${escapeHtml(part.a)}</p>
+            <p>${formatRich(part.a)}</p>
           </div>
         ` : `
           <button class="btn btn-amber btn-sm" data-qc-reveal="${part.lessonId}">
-            ${part.isLtr ? 'Reveal Answer (+5 XP)' : 'فكّرتُ! اكشف الإجابة (+5 XP)'}
+            ${part.isLtr ? 'Reveal Answer (+5 XP)' : 'فكّرتُ! اكشف الإجابة (<span class="ltr-num">+5 XP</span>)'}
           </button>
         `}
       </div>
@@ -236,6 +350,7 @@ export function renderSubjectDetail(subjectKey) {
   const isDone = state.completedLessons.includes(currentLesson.id);
   const totalDone = flatLessons.filter(l => state.completedLessons.includes(l.id)).length;
   const parts = getLessonParts(currentLesson.id, currentLesson.title);
+  const stats = getLessonStats(currentLesson.id);
   if (activePartIdx >= parts.length) activePartIdx = 0;
 
   const uniqueTerms = [...new Set(s.units.map(u => u.term).filter(Boolean))];
@@ -256,12 +371,11 @@ export function renderSubjectDetail(subjectKey) {
 
   return `
     <div class="db-split-shell">
-      <!-- Right-side دليل الدروس sidebar — NOW grouped cleanly by official Algerian trimester & unit! -->
       <aside class="db-context-sidebar" aria-label="دليل الدروس وفق التدرج السنوي">
         <div style="font-weight:900;color:var(--ap-navy);text-align:center;font-size:.98rem;">خريطة المنهاج الرسمي</div>
         <div class="guide-head-card">
           <strong>${escapeHtml(s.shortName)}</strong>
-          <span>${s.units.length} محاور/فصول · ${flatLessons.length} درساً مرتّباً</span>
+          <span>${s.units.length} محاور/فصول · ${flatLessons.length} درساً مطوّلاً</span>
         </div>
         <button class="btn btn-amber btn-sm" id="subject-export-pdf" style="width:100%;">${ICONS.download} كتيّب المادة PDF (${flatLessons.length} درساً)</button>
         <div class="search-wrap">
@@ -311,7 +425,6 @@ export function renderSubjectDetail(subjectKey) {
         </div>
       </aside>
 
-      <!-- Main Lesson Reader Area -->
       <div class="db-split-main">
         <section class="subject-reader-overview">
           <div class="reader-pill-row">
@@ -322,39 +435,58 @@ export function renderSubjectDetail(subjectKey) {
           </div>
           <h1 ${isLtrSubj ? 'dir="ltr" style="text-align:left;"' : ''}>${escapeHtml(currentLesson.title)}</h1>
           <p>${escapeHtml(currentLesson.unitTitle)}</p>
+          <div class="lesson-meta-strip">
+            <span class="lesson-meta-pill">⏱ ~${stats.readTime} دقيقة قراءة مركّزة</span>
+            <span class="lesson-meta-pill">📝 ${stats.words} كلمة مشروحة</span>
+            <span class="lesson-meta-pill">📚 ${stats.sections} محاور معمّقة</span>
+            <span class="lesson-meta-pill">🧮 ${stats.examples} أمثلة محلولة</span>
+          </div>
         </section>
 
-        <!-- Interactive Stepper + Full/Step Toggle -->
         <div class="subject-reader-stepper-wrap" style="gap:10px;flex-wrap:wrap;">
           <div class="subject-reader-stepper" aria-label="خطوات الدرس">
             ${parts.map((p, idx) => `
               <button class="step-dot ${!showAllParts && idx === activePartIdx ? 'is-active' : ''} ${idx < activePartIdx || showAllParts ? 'is-done' : ''}" data-pick-part="${idx}" title="${escapeHtml(p.label)}" aria-label="${escapeHtml(p.label)}"></button>
             `).join('')}
           </div>
-          <button class="btn btn-secondary btn-sm" id="toggle-all-parts">${showAllParts ? 'وضع خطوة بخطوة (تركيز)' : 'عرض الدرس كاملاً'}</button>
+          <button class="btn btn-secondary btn-sm" id="toggle-all-parts">${showAllParts ? 'وضع محطة بمحطة (تركيز)' : 'عرض الدرس كاملاً'}</button>
         </div>
 
         <article class="subject-reader-card">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
             <div>
-              <div class="subject-reader-part-badge">${showAllParts ? `رحلة الفهم الممتع (${parts.length} محطات)` : `المحطة ${activePartIdx + 1} من ${parts.length} · ${escapeHtml(parts[activePartIdx]?.label || '')}`}</div>
+              <div class="subject-reader-part-badge">${showAllParts ? `درس شامل ومطوّل (${parts.length} محطات تعليمية)` : `المحطة ${activePartIdx + 1} من ${parts.length} · ${escapeHtml(parts[activePartIdx]?.label || '')}`}</div>
               <h2 ${isLtrSubj ? 'dir="ltr" style="font-size:1.32rem;font-weight:900;color:var(--ap-ink);text-align:left;"' : 'style="font-size:1.32rem;font-weight:900;color:var(--ap-ink);"'}>${escapeHtml(currentLesson.title)}</h2>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'فهمت الدرس! (+10 XP)'}</button>
+              <button class="btn ${isDone ? 'btn-navy' : 'btn-primary'} btn-sm" id="reader-toggle-done">${isDone ? '✓ درس مكتمل' : 'فهمت الدرس! (<span class="ltr-num">+10 XP</span>)'}</button>
               <button class="btn btn-amber btn-sm" data-nav="tutor/practice/${s.key}">تمارين ${escapeHtml(s.shortName)}</button>
+            </div>
+          </div>
+
+          <div class="lesson-toc-box">
+            <div class="lesson-toc-title">
+              <span>🧭 فهرس الدرس السريع (انتقل مباشرة لأي محور)</span>
+              <span class="badge badge-navy">${parts.length} محطات</span>
+            </div>
+            <div class="lesson-toc-pills">
+              ${parts.map((p, idx) => `
+                <button class="lesson-toc-pill ${!showAllParts && idx === activePartIdx ? 'is-active' : ''}" data-toc-jump="${idx}">
+                  ${idx + 1}. ${escapeHtml(p.label.replace(/^[^\s]+\s/, ''))}
+                </button>
+              `).join('')}
             </div>
           </div>
 
           ${showAllParts
             ? parts.map((p, idx) => `
-                <div class="lesson-part-section">
+                <div class="lesson-part-section" id="lesson-sec-${idx}">
                   <h3 class="lesson-part-heading">${escapeHtml(p.label)}</h3>
                   ${renderPartContent(p)}
                 </div>
               `).join('')
             : `
-                <div class="lesson-part-section">
+                <div class="lesson-part-section" id="lesson-sec-${activePartIdx}">
                   <h3 class="lesson-part-heading">${escapeHtml(parts[activePartIdx]?.label || '')}</h3>
                   ${renderPartContent(parts[activePartIdx])}
                 </div>
@@ -441,6 +573,26 @@ export function bindSubjectDetail(root, { rerender, toast, openModal }) {
     });
   });
 
+  root.querySelectorAll('[data-toc-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-toc-jump'));
+      if (showAllParts) {
+        const target = root.querySelector(`#lesson-sec-${idx}`);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        activePartIdx = idx;
+        rerender();
+      }
+    });
+  });
+
+  root.querySelectorAll('[data-mp-reveal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mpRevealed.add(btn.getAttribute('data-mp-reveal'));
+      rerender();
+    });
+  });
+
   root.querySelectorAll('[data-qc-reveal]').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-qc-reveal');
@@ -500,7 +652,7 @@ export function bindSubjectDetail(root, { rerender, toast, openModal }) {
     const note = root.querySelector('#reader-note-box')?.value || state.lessonNotes[currentLesson.id] || '';
     openDocModal({
       title: currentLesson.title,
-      subtitle: `${s.name} · جاهز للحفظ كملف PDF أو الطباعة`,
+      subtitle: `${s.name} · درس كامل ومفصّل جاهز للطباعة والحفظ كـ PDF`,
       bodyHtml: buildLessonDoc(s, currentLesson, parts, note),
       fileSlug: `lesson-${currentLesson.id}`,
       openModal
@@ -510,7 +662,7 @@ export function bindSubjectDetail(root, { rerender, toast, openModal }) {
   root.querySelector('#subject-export-pdf')?.addEventListener('click', () => {
     openDocModal({
       title: `كتيّب المراجعة الكامل — ${s.name}`,
-      subtitle: `${flat.length} درساً مشروحاً + قواعد وفخاخ الأستاذ الشامل`,
+      subtitle: `${flat.length} درساً مطوّلاً + قواعد وفخاخ الأستاذ الشامل`,
       bodyHtml: buildSubjectBookletDoc(s, FULL_LESSONS, MASTER_LESSONS[s.key]),
       fileSlug: `booklet-${s.key}`,
       openModal

@@ -39,8 +39,8 @@ assert.equal(bundle.practice.flashcards.length, 26, 'Expected 26 built-in flashc
 assert.equal(Object.keys(bundle.previews).length, 4, 'Expected 4 lesson previews');
 assert.equal(bundle.wellness.sections.length, 6, 'Expected 6 wellness sections');
 
-// v8.0 assertions: official curriculum order + 228/228 enriched story lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
-assert.equal(bundle.version, '8.0', 'Expected bundle version 8.0');
+// v9.0 assertions: official curriculum order + 228/228 LONG comprehensive lessons + Master Tutor + 10/10 exam papers + 204 official PDF exams + 43 curated sources + Memory Lab
+assert.equal(bundle.version, '9.0', 'Expected bundle version 9.0');
 for (const s of subjects) {
   for (const u of s.units) {
     assert.ok(u.term && u.term.length > 0, `Missing term label on unit ${u.title} in ${s.key}`);
@@ -50,6 +50,7 @@ const fullLessons = bundle.fullLessons;
 assert.ok(fullLessons && typeof fullLessons === 'object', 'Missing bundle.fullLessons');
 const fullIds = Object.keys(fullLessons);
 assert.equal(fullIds.length, 228, 'Expected 228 full lessons');
+let totalLessonChars = 0;
 for (const id of lessonIds) {
   assert.ok(id in fullLessons, `Missing full lesson content for ${id}`);
   const d = fullLessons[id];
@@ -60,12 +61,26 @@ for (const id of lessonIds) {
   assert.ok(d.why && d.why.length >= 10, `Missing/short why for ${id}`);
   assert.ok(d.mistake && d.mistake.length >= 10, `Missing/short mistake for ${id}`);
   assert.ok(d.quickCheck && d.quickCheck.q && d.quickCheck.a, `Missing quickCheck for ${id}`);
+  // v9.0 deep lesson assertions
+  assert.ok(typeof d.readTime === 'number' && d.readTime >= 8, `Missing/low readTime for ${id}`);
+  assert.ok(d.intro && d.intro.length >= 120, `Missing/short intro for ${id}`);
+  assert.ok(Array.isArray(d.sections) && d.sections.length >= 3, `Expected >=3 deep sections for ${id}`);
+  for (const sec of d.sections) {
+    assert.ok(sec.heading && sec.body && sec.body.length >= 80, `Short section body in ${id}: ${sec.heading}`);
+  }
+  assert.ok(Array.isArray(d.glossary) && d.glossary.length >= 3, `Expected >=3 glossary items for ${id}`);
+  assert.ok(Array.isArray(d.workedExamples) && d.workedExamples.length >= 2, `Expected >=2 workedExamples for ${id}`);
+  assert.ok(Array.isArray(d.bacChecklist) && d.bacChecklist.length >= 3, `Expected >=3 bacChecklist items for ${id}`);
+  assert.ok(Array.isArray(d.miniPractice) && d.miniPractice.length >= 2, `Expected >=2 miniPractice items for ${id}`);
   const raw = JSON.stringify(d);
+  totalLessonChars += raw.length;
+  assert.ok(raw.length >= 3000, `Lesson too short (${raw.length} chars) for ${id}`);
   assert.ok(!raw.includes('تتطلب حساباً') && !raw.includes('هيكل فقط'), `Placeholder found in ${id}`);
 }
 for (const id of fullIds) {
   assert.ok(lessonIds.has(id), `Extra unknown full lesson id: ${id}`);
 }
+console.log('AVG_LESSON_CHARS:', Math.round(totalLessonChars / fullIds.length));
 assert.equal(Object.keys(bundle.masterLessons.subjects).length, 10, 'Expected 10 master lesson subjects');
 assert.equal(bundle.tutor.exercises.length, 45, 'Expected 45 tutor exercises');
 const simParts = bundle.tutor.bacSimulations.reduce((acc, s) => acc + s.subParts.length, 0);
